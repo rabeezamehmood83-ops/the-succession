@@ -1,0 +1,129 @@
+{
+  "meta": {
+    "name": "The Succession — Real-World Case Data",
+    "purpose": "Parameter sources for scenario execution. Every entry is a documented, public case; figures marked approx were reported with some variance across sources. No case data was invented.",
+    "license_note": "Facts are cited from public reporting; amounts are historical reports, not legal findings by this project."
+  },
+  "cases": [
+    {
+      "id": "quadrigacx",
+      "name": "QuadrigaCX collapse",
+      "years": "2018-2019",
+      "jurisdiction": "Canada (OSC/CCA courts)",
+      "facts": "CEO Gerald Cotten died 2018-12-09 while travelling in India; he was reported to be the only holder of cold-wallet credentials. The exchange filed for bankruptcy in April 2019 with C$215.7M liabilities against ~C$28M assets; up to C$250M (US$190M) was reported owed to ~115,000 users. The Ontario Securities Commission concluded in June 2020 that Quadriga was a fraud and Ponzi scheme: 'an old-fashioned fraud wrapped in modern technology.'",
+      "figures": {"users_affected": 115000, "liabilities_cad": 215700000, "owed_usd_reported": 190000000, "silence_detected_days": 60},
+      "sources": ["Wikipedia: Quadriga (cryptocurrency exchange), retrieved 2026", "NPR 2019-02-04", "World Economic Forum 2019-02-07", "ABC News 2019-02-12", "Ontario Securities Commission staff report June 2020"],
+      "urls": ["https://en.wikipedia.org/wiki/Quadriga_(cryptocurrency_exchange)", "https://www.npr.org/2019/02/04/691296170/cryptocurrency-exchange-says-it-cant-access-millions-after-founder-s-unexpected"],
+      "maps_to": ["G01", "G07"],
+      "lesson": "Single-point key custody + no lawful succession path = total loss even before fraud is considered."
+    },
+    {
+      "id": "parity",
+      "name": "Parity multisig freeze",
+      "years": "2017-11-06",
+      "jurisdiction": "Ethereum chain (no forum)",
+      "facts": "A user accidentally triggered selfdestruct on the shared Parity multisig library contract, freezing hundreds of multisig wallets. Commonly cited total: ~513,000 ETH (reported value US$150M-280M at the time). No unilateral recovery path existed; a hard-fork rescue proposal was abandoned.",
+      "figures": {"eth_frozen_approx": 513000, "usd_reported_low": 150000000, "usd_reported_high": 280000000},
+      "sources": ["Proskauer blog 2017-12-22", "Mashable 2017-11", "HackerNoon 2017-11-11"],
+      "urls": ["https://www.proskauer.com/blog/when-smart-contracts-are-outsmarted-the-parity-wallet-freeze-and-software-liability-in-the-internet-of-value"],
+      "maps_to": ["G07", "G22"],
+      "lesson": "Code-level guardianship with no migration/judiciary path freezes assets permanently — availability without legitimacy."
+    },
+    {
+      "id": "dao",
+      "name": "The DAO exploit and Ethereum fork",
+      "years": "2016-06/07",
+      "jurisdiction": "Ethereum chain (social consensus)",
+      "facts": "A reentrancy exploit drained ~3.6M ETH (~US$50M then) from The DAO starting 2016-06-17. The community hard-forked on 2016-07-20 at block 1,920,000 to return the funds; the chain split into ETH and ETC — two canons, one history.",
+      "figures": {"eth_drained_approx": 3600000, "fork_block": 1920000},
+      "sources": ["Ethereum Foundation fork documentation; contemporary reporting 2016"],
+      "urls": [],
+      "maps_to": ["G03", "G05"],
+      "lesson": "A schism resolved by social consensus, not by any registry — exactly what F05 exists to avoid."
+    },
+    {
+      "id": "mtgox",
+      "name": "Mt. Gox collapse and partial resurrection",
+      "years": "2014-2024",
+      "jurisdiction": "Japan (bankruptcy, then civil rehabilitation)",
+      "facts": "Mt. Gox suspended trading Feb 2014; ~850,000 BTC were reported missing (~750,000 customer + ~100,000 company). ~200,000 BTC were found in 2014. Bankruptcy became civil rehabilitation; creditors were allotted ~140,000 BTC with distributions beginning in 2024 — a decade-later 'rollback' of an assumed-final loss.",
+      "figures": {"btc_lost_reported": 850000, "btc_recovered_2014": 200000, "btc_distributed_approx": 140000, "years_to_distribution": 10},
+      "sources": ["Contemporary reporting 2014; Mt. Gox civil rehabilitation filings 2018-2024"],
+      "urls": [],
+      "maps_to": ["G05"],
+      "lesson": "'Final' loss judgments can be reversed by recovered facts — rollback semantics must be pre-committed."
+    },
+    {
+      "id": "jennens",
+      "name": "Jennens v Jennens",
+      "years": "1798-1915",
+      "jurisdiction": "England, Court of Chancery",
+      "facts": "William Jennens, reportedly Britain's richest commoner, died in 1798 intestate (his will was left unsigned). Chancery litigation ran 117 years until abandoned in 1915, with legal fees exhausting the estate; the case is widely cited as inspiration for Dickens' Jarndyce v Jarndyce in Bleak House.",
+      "figures": {"duration_years": 117, "start": 1798, "end": 1915},
+      "sources": ["Wikipedia: William Jennens, retrieved 2026", "heirsandsuccesses.com 2016-11-01"],
+      "urls": ["https://en.wikipedia.org/wiki/William_Jennens"],
+      "maps_to": ["G16"],
+      "lesson": "Unbounded challenge windows destroy estates; bounded ones entrench errors. The window length is a legal parameter, not a crypto one."
+    },
+    {
+      "id": "darwin",
+      "name": "John Darwin ('Canoe Man')",
+      "years": "2002-2008",
+      "jurisdiction": "England",
+      "facts": "John Darwin disappeared in a canoe off Seaton Carew in March 2002 and was declared dead. He reappeared alive at a London police station in December 2007 claiming amnesia; he and his wife were convicted of fraud in 2008 for claims made on the back of his 'death.'",
+      "figures": {"missing_years": 5, "declared_dead_year": 2003, "returned_year": 2007, "convicted_year": 2008},
+      "sources": ["Contemporary UK reporting 2007-2008"],
+      "urls": [],
+      "maps_to": ["G15"],
+      "lesson": "Death declarations are legally reversible; asset transfers executed on them may not be. Protocol must pre-commit (F03/F08 tradeoff)."
+    },
+    {
+      "id": "prince",
+      "name": "Prince estate",
+      "years": "2016-2022",
+      "jurisdiction": "USA, Minnesota",
+      "facts": "Prince died 2016-04-21 reportedly intestate, without a will being immediately known. Probate with multiple claimed heirs took roughly six years; the estate was widely reported to be worth US$150-300M before final distribution in 2022.",
+      "figures": {"probate_years_approx": 6, "estate_usd_reported_low": 150000000, "estate_usd_reported_high": 300000000},
+      "sources": ["Contemporary reporting 2016-2022"],
+      "urls": [],
+      "maps_to": ["G09"],
+      "lesson": "Multiple heirs + intestacy = multi-year high-value deadlock. Unanimity rules magnify it."
+    },
+    {
+      "id": "aretha",
+      "name": "Aretha Franklin estate",
+      "years": "2018-2023",
+      "jurisdiction": "USA, Michigan",
+      "facts": "Aretha Franklin died 2018-08-16 reportedly without a formal will. In 2019 handwritten wills were found — one under couch cushions. A Michigan jury validated the 2014 handwritten will in 2023 after a five-year dispute between her sons.",
+      "figures": {"dispute_years": 5, "wills_found": 3},
+      "sources": ["Contemporary reporting 2018-2023"],
+      "urls": [],
+      "maps_to": ["G19"],
+      "lesson": "Evidence authenticity disputes are core estate reality; hash-anchored evidence timestamps them (notarizes them), the court still decides."
+    },
+    {
+      "id": "howells",
+      "name": "James Howells lost drive",
+      "years": "2013-2025",
+      "jurisdiction": "England/Wales (Newport)",
+      "facts": "James Howells discarded a hard drive reportedly holding 8,000 BTC; his multi-year attempt to recover it from a landfill — including litigation against Newport council reported in 2024-2025 — failed and the claim was dismissed.",
+      "figures": {"btc_reported": 8000},
+      "sources": ["Contemporary UK reporting 2021-2025"],
+      "urls": [],
+      "maps_to": ["G07"],
+      "lesson": "Key loss with no guardian structure is unrecoverable regardless of legal effort — availability is cryptographic."
+    },
+    {
+      "id": "thodex",
+      "name": "Thodex / Faruk Fatih Özer",
+      "years": "2021-2023",
+      "jurisdiction": "Turkey; fled to Albania",
+      "facts": "Thodex founder Faruk Fatih Özer left Turkey in March 2021 reportedly with ~US$2B of user funds; he was extradited from Albania and in September 2023 sentenced (symbolically) to 11,196 years in prison.",
+      "figures": {"usd_reported": 2000000000, "sentence_years_symbolic": 11196},
+      "sources": ["Contemporary reporting 2021-2023"],
+      "urls": [],
+      "maps_to": ["G20", "G21"],
+      "lesson": "Cross-border flight plus sole key control: no forum had the keys and the keys had no forum."
+    }
+  ]
+}

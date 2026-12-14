@@ -1,0 +1,127 @@
+{
+ "unit": {
+  "tests": 31,
+  "failed": 0,
+  "failures": []
+ },
+ "scenarios": {
+  "grid_size": 24,
+  "entries": 22,
+  "executions": 528,
+  "checks": 1440,
+  "failed_checks": 0,
+  "per_entry": {
+   "G01": {
+    "executions": 24,
+    "checks": 96,
+    "failed": 0
+   },
+   "G02": {
+    "executions": 24,
+    "checks": 48,
+    "failed": 0
+   },
+   "G03": {
+    "executions": 24,
+    "checks": 84,
+    "failed": 0
+   },
+   "G04": {
+    "executions": 24,
+    "checks": 120,
+    "failed": 0
+   },
+   "G05": {
+    "executions": 24,
+    "checks": 84,
+    "failed": 0
+   },
+   "G06": {
+    "executions": 24,
+    "checks": 72,
+    "failed": 0
+   },
+   "G07": {
+    "executions": 24,
+    "checks": 48,
+    "failed": 0
+   },
+   "G08": {
+    "executions": 24,
+    "checks": 36,
+    "failed": 0
+   },
+   "G09": {
+    "executions": 24,
+    "checks": 48,
+    "failed": 0
+   },
+   "G10": {
+    "executions": 24,
+    "checks": 48,
+    "failed": 0
+   },
+   "G11": {
+    "executions": 24,
+    "checks": 24,
+    "failed": 0
+   },
+   "G12": {
+    "executions": 24,
+    "checks": 48,
+    "failed": 0
+   },
+   "G13": {
+    "executions": 24,
+    "checks": 48,
+    "failed": 0
+   },
+   "G14": {
+    "executions": 24,
+    "checks": 144,
+    "failed": 0
+   },
+   "G15": {
+    "executions": 24,
+    "checks": 48,
+    "failed": 0
+   },
+   "G16": {
+    "executions": 24,
+    "checks": 72,
+    "failed": 0
+   },
+   "G17": {
+    "executions": 24,
+    "checks": 72,
+    "failed": 0
+   },
+   "G18": {
+    "executions": 24,
+    "checks": 72,
+    "failed": 0
+   },
+   "G19": {
+    "executions": 24,
+    "checks": 48,
+    "failed": 0
+   },
+   "G20": {
+    "executions": 24,
+    "checks": 60,
+    "failed": 0
+   },
+   "G21": {
+    "executions": 24,
+    "checks": 48,
+    "failed": 0
+   },
+   "G22": {
+    "executions": 24,
+    "checks": 72,
+    "failed": 0
+   }
+  }
+ },
+ "runtime_seconds": 0.64
+}

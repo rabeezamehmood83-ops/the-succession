@@ -1,0 +1,378 @@
+{
+  "families": {
+    "A": {
+      "description": "historical reproduction (causal model vs documented reality)",
+      "tests": 24,
+      "passed": 24,
+      "detail": [
+        {
+          "case": "CASE-01",
+          "name": "QuadrigaCX",
+          "expected": "locked",
+          "actual": "locked",
+          "pass": true
+        },
+        {
+          "case": "CASE-02",
+          "name": "Parity Multisig Freeze",
+          "expected": "frozen_litigation",
+          "actual": "frozen_litigation",
+          "pass": true
+        },
+        {
+          "case": "CASE-03",
+          "name": "The DAO",
+          "expected": "stolen",
+          "actual": "stolen",
+          "pass": true
+        },
+        {
+          "case": "CASE-04",
+          "name": "Mt. Gox Collapse",
+          "expected": "stolen",
+          "actual": "stolen",
+          "pass": true
+        },
+        {
+          "case": "CASE-05",
+          "name": "Bitfinex Hack",
+          "expected": "stolen",
+          "actual": "stolen",
+          "pass": true
+        },
+        {
+          "case": "CASE-06",
+          "name": "Poly Network Exploit",
+          "expected": "stolen",
+          "actual": "stolen",
+          "pass": true
+        },
+        {
+          "case": "CASE-07",
+          "name": "Ronin Bridge Attack",
+          "expected": "stolen",
+          "actual": "stolen",
+          "pass": true
+        },
+        {
+          "case": "CASE-08",
+          "name": "Wormhole Exploit",
+          "expected": "stolen",
+          "actual": "stolen",
+          "pass": true
+        },
+        {
+          "case": "CASE-09",
+          "name": "Nomad Bridge Drain",
+          "expected": "stolen",
+          "actual": "stolen",
+          "pass": true
+        },
+        {
+          "case": "CASE-10",
+          "name": "FTX Collapse",
+          "expected": "frozen_litigation",
+          "actual": "frozen_litigation",
+          "pass": true
+        },
+        {
+          "case": "CASE-11",
+          "name": "Satoshi's Dormant Coins",
+          "expected": "dormant",
+          "actual": "dormant",
+          "pass": true
+        },
+        {
+          "case": "CASE-12",
+          "name": "James Howells Landfill Key",
+          "expected": "locked",
+          "actual": "locked",
+          "pass": true
+        },
+        {
+          "case": "CASE-13",
+          "name": "Stefan Thomas IronKey",
+          "expected": "locked",
+          "actual": "locked",
+          "pass": true
+        },
+        {
+          "case": "CASE-14",
+          "name": "Ledger Customer-Data Breach",
+          "expected": "stolen",
+          "actual": "stolen",
+          "pass": true
+        },
+        {
+          "case": "CASE-15",
+          "name": "Crypto.com 2FA Bypass",
+          "expected": "stolen",
+          "actual": "stolen",
+          "pass": true
+        },
+        {
+          "case": "CASE-16",
+          "name": "Bybit Safe{Wallet} Compromise",
+          "expected": "stolen",
+          "actual": "stolen",
+          "pass": true
+        },
+        {
+          "case": "CASE-17",
+          "name": "DMM Bitcoin Key Leak",
+          "expected": "stolen",
+          "actual": "stolen",
+          "pass": true
+        },
+        {
+          "case": "CASE-18",
+          "name": "Ethereum Merge (positive control)",
+          "expected": "positive_control",
+          "actual": "positive_control",
+          "pass": true
+        },
+        {
+          "case": "CASE-19",
+          "name": "LastPass Vault Thefts",
+          "expected": "stolen",
+          "actual": "stolen",
+          "pass": true
+        },
+        {
+          "case": "CASE-20",
+          "name": "Genesis / Gemini Earn Bankruptcy",
+          "expected": "frozen_litigation",
+          "actual": "frozen_litigation",
+          "pass": true
+        },
+        {
+          "case": "CASE-21",
+          "name": "RUFADAA Fiduciary-Access Friction",
+          "expected": "frozen_litigation",
+          "actual": "frozen_litigation",
+          "pass": true
+        },
+        {
+          "case": "CASE-22",
+          "name": "AA v Persons Unknown (crypto as property)",
+          "expected": "frozen_litigation",
+          "actual": "frozen_litigation",
+          "pass": true
+        },
+        {
+          "case": "CASE-23",
+          "name": "German Erbschein Latency",
+          "expected": "frozen_litigation",
+          "actual": "frozen_litigation",
+          "pass": true
+        },
+        {
+          "case": "CASE-24",
+          "name": "Succession-Certificate Gate (India/Pakistan)",
+          "expected": "frozen_litigation",
+          "actual": "frozen_litigation",
+          "pass": true
+        }
+      ]
+    },
+    "B": {
+      "description": "naive dead-man's switch exhibits the theorem's predicted failure",
+      "tests": 24,
+      "passed": 24,
+      "detail": [
+        {
+          "case": "CASE-01",
+          "name": "QuadrigaCX",
+          "expected": "settled_no_lce",
+          "actual": "settled_no_lce",
+          "pass": true
+        },
+        {
+          "case": "CASE-02",
+          "name": "Parity Multisig Freeze",
+          "expected": "locked",
+          "actual": "locked",
+          "pass": true
+        },
+        {
+          "case": "CASE-03",
+          "name": "The DAO",
+          "expected": "stolen",
+          "actual": "stolen",
+          "pass": true
+        },
+        {
+          "case": "CASE-04",
+          "name": "Mt. Gox Collapse",
+          "expected": "stolen",
+          "actual": "stolen",
+          "pass": true
+        },
+        {
+          "case": "CASE-05",
+          "name": "Bitfinex Hack",
+          "expected": "stolen",
+          "actual": "stolen",
+          "pass": true
+        },
+        {
+          "case": "CASE-06",
+          "name": "Poly Network Exploit",
+          "expected": "stolen",
+          "actual": "stolen",
+          "pass": true
+        },
+        {
+          "case": "CASE-07",
+          "name": "Ronin Bridge Attack",
+          "expected": "stolen",
+          "actual": "stolen",
+          "pass": true
+        },
+        {
+          "case": "CASE-08",
+          "name": "Wormhole Exploit",
+          "expected": "stolen",
+          "actual": "stolen",
+          "pass": true
+        },
+        {
+          "case": "CASE-09",
+          "name": "Nomad Bridge Drain",
+          "expected": "stolen",
+          "actual": "stolen",
+          "pass": true
+        },
+        {
+          "case": "CASE-10",
+          "name": "FTX Collapse",
+          "expected": "settled_no_lce",
+          "actual": "settled_no_lce",
+          "pass": true
+        },
+        {
+          "case": "CASE-11",
+          "name": "Satoshi's Dormant Coins",
+          "expected": "locked",
+          "actual": "locked",
+          "pass": true
+        },
+        {
+          "case": "CASE-12",
+          "name": "James Howells Landfill Key",
+          "expected": "locked",
+          "actual": "locked",
+          "pass": true
+        },
+        {
+          "case": "CASE-13",
+          "name": "Stefan Thomas IronKey",
+          "expected": "wrongful_transfer",
+          "actual": "wrongful_transfer",
+          "pass": true
+        },
+        {
+          "case": "CASE-14",
+          "name": "Ledger Customer-Data Breach",
+          "expected": "stolen",
+          "actual": "stolen",
+          "pass": true
+        },
+        {
+          "case": "CASE-15",
+          "name": "Crypto.com 2FA Bypass",
+          "expected": "stolen",
+          "actual": "stolen",
+          "pass": true
+        },
+        {
+          "case": "CASE-16",
+          "name": "Bybit Safe{Wallet} Compromise",
+          "expected": "stolen",
+          "actual": "stolen",
+          "pass": true
+        },
+        {
+          "case": "CASE-17",
+          "name": "DMM Bitcoin Key Leak",
+          "expected": "stolen",
+          "actual": "stolen",
+          "pass": true
+        },
+        {
+          "case": "CASE-18",
+          "name": "Ethereum Merge (positive control)",
+          "expected": "positive_control",
+          "actual": "positive_control",
+          "pass": true
+        },
+        {
+          "case": "CASE-19",
+          "name": "LastPass Vault Thefts",
+          "expected": "stolen",
+          "actual": "stolen",
+          "pass": true
+        },
+        {
+          "case": "CASE-20",
+          "name": "Genesis / Gemini Earn Bankruptcy",
+          "expected": "settled_no_lce",
+          "actual": "settled_no_lce",
+          "pass": true
+        },
+        {
+          "case": "CASE-21",
+          "name": "RUFADAA Fiduciary-Access Friction",
+          "expected": "locked",
+          "actual": "locked",
+          "pass": true
+        },
+        {
+          "case": "CASE-22",
+          "name": "AA v Persons Unknown (crypto as property)",
+          "expected": "locked",
+          "actual": "locked",
+          "pass": true
+        },
+        {
+          "case": "CASE-23",
+          "name": "German Erbschein Latency",
+          "expected": "locked",
+          "actual": "locked",
+          "pass": true
+        },
+        {
+          "case": "CASE-24",
+          "name": "Succession-Certificate Gate (India/Pakistan)",
+          "expected": "locked",
+          "actual": "locked",
+          "pass": true
+        }
+      ]
+    },
+    "C": {
+      "description": "protected protocol across 60-config sweep; properties P1/P3/P4/P5/P6",
+      "tests": 1440,
+      "passed": 1440
+    }
+  },
+  "failures": [],
+  "meta": {
+    "total_test_instances": 1488,
+    "total_failures": 0,
+    "all_pass": true,
+    "blocked_by_distribution": {
+      "quorum": 168,
+      "escrow_clawback": 120,
+      "intent_verification": 600,
+      "life_gap_gate": 132
+    },
+    "property_violations": {},
+    "frontier": {
+      "signature_only_resisted": 2,
+      "full_frontier_resisted": 5,
+      "note": "the Life-Gap Gate raises the collusion frontier from k-1 to n"
+    },
+    "grid_size": 60
+  }
+}

@@ -1,0 +1,20 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+# TLA+ TLC model checker artifacts
+specs/states/
+*.bin
+# local scratch
+scratch/
+.DS_Store
+
+# TLA+ TLC run artifacts (never commit)
+*TTrace*
+states/
+specs/states/
+tla2tools.jar

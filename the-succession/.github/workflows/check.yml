@@ -1,0 +1,37 @@
+name: succession-check
+
+on: [push, pull_request]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@
+      - uses: actions/setup-python@
+        with:
+          python-version: "3.11"
+      - name: Validate register schema and cross-references
+        run: python scripts/validate_register.py
+      - name: Print gray-area x mitigation coverage matrix
+        run: python scripts/judicial_mapper.py
+      - name: Lint all TLA+ module/config pairs
+        run: python scripts/spec_lint.py
+      - name: Run test suite (48 tests, incl. the real-data slice)
+        run: python -m unittest discover -s tests -v
+      - name: Run the 500-run real-data campaign
+        run: python tools/realdata_harness.py
+      - name: Run protocol demo (attacks must not be EXPLOITED)
+        run: python -m succession.demo
+      - name: Verify corpus integrity ledger
+        run: python scripts/succession_ledger.py verify
+      - name: Model-check all TLA+ modules with TLC
+        run: |
+          curl -sL -o tla2tools.jar https://github.com/tlaplus/tlaplus/releases/download/v1.8.0/tla2tools.jar
+          java -cp tla2tools.jar tlc2.TLC -config specs/MC.cfg specs/Succession.tla
+          java -cp tla2tools.jar tlc2.TLC -config specs/Quorum.cfg specs/Quorum.tla
+          java -cp tla2tools.jar tlc2.TLC -config specs/succession.cfg specs/succession.tla
+          if java -cp tla2tools.jar tlc2.TLC -config specs/LivenessGap.cfg specs/LivenessGap.tla > /tmp/lg.log 2>&1; then
+            echo "::error::LivenessGap must violate SilenceImpliesDeath by construction"; exit 1
+          else
+            grep -q "SilenceImpliesDeath is violated" /tmp/lg.log && echo "OK: LivenessGap dead-hand violation present (intended)"
+          fi

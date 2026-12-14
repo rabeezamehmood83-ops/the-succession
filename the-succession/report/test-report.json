@@ -1,0 +1,771 @@
+{
+  "protocol": "The Succession",
+  "version": "1.0.0",
+  "generated_utc": "2026-12-14T10:37:47+00:00",
+  "totals": {
+    "tests": 554,
+    "passed": 554,
+    "failed": 0
+  },
+  "matrix": {
+    "total": 522,
+    "passed": 522,
+    "failed": 0
+  },
+  "replays": {
+    "total": 32,
+    "passed": 32,
+    "failed": 0
+  },
+  "modelcheck": {
+    "config_A_protocol": {
+      "states": 184,
+      "max_depth": 6,
+      "NoDualSovereignty": "HOLD",
+      "LegalityGate": "HOLD",
+      "DisputeRespect": "HOLD",
+      "liveness": "HOLD"
+    },
+    "config_B_theorem_demo": {
+      "states": 964,
+      "max_depth": 6,
+      "NoDualSovereignty": "VIOLATED",
+      "witness_path_steps": 5
+    }
+  },
+  "per_gray_area": {
+    "GA-01": {
+      "title": "The Standing Problem",
+      "class": "STANDING",
+      "baseline_confirmed": 6,
+      "baseline_runs": 6,
+      "mitigation_runs": 12,
+      "mitigation_passes": 12,
+      "full_stack_clean": 6,
+      "full_stack_runs": 6,
+      "real_data_runs": 0
+    },
+    "GA-02": {
+      "title": "Jurisdiction Shopping",
+      "class": "FORUM",
+      "baseline_confirmed": 6,
+      "baseline_runs": 6,
+      "mitigation_runs": 12,
+      "mitigation_passes": 12,
+      "full_stack_clean": 6,
+      "full_stack_runs": 6,
+      "real_data_runs": 3
+    },
+    "GA-03": {
+      "title": "Schism Scenario",
+      "class": "SCHISM",
+      "baseline_confirmed": 6,
+      "baseline_runs": 6,
+      "mitigation_runs": 18,
+      "mitigation_passes": 18,
+      "full_stack_clean": 6,
+      "full_stack_runs": 6,
+      "real_data_runs": 3
+    },
+    "GA-04": {
+      "title": "Emergency Clause Paradox",
+      "class": "COLLUSION",
+      "baseline_confirmed": 6,
+      "baseline_runs": 6,
+      "mitigation_runs": 12,
+      "mitigation_passes": 12,
+      "full_stack_clean": 6,
+      "full_stack_runs": 6,
+      "real_data_runs": 0
+    },
+    "GA-05": {
+      "title": "Dead Man's Delay",
+      "class": "VACANCY",
+      "baseline_confirmed": 6,
+      "baseline_runs": 6,
+      "mitigation_runs": 12,
+      "mitigation_passes": 12,
+      "full_stack_clean": 6,
+      "full_stack_runs": 6,
+      "real_data_runs": 3
+    },
+    "GA-06": {
+      "title": "Presumption-of-Death Discrepancy",
+      "class": "SCHISM",
+      "baseline_confirmed": 6,
+      "baseline_runs": 6,
+      "mitigation_runs": 18,
+      "mitigation_passes": 18,
+      "full_stack_clean": 6,
+      "full_stack_runs": 6,
+      "real_data_runs": 0
+    },
+    "GA-07": {
+      "title": "Incapacity Twilight",
+      "class": "VACANCY",
+      "baseline_confirmed": 6,
+      "baseline_runs": 6,
+      "mitigation_runs": 12,
+      "mitigation_passes": 12,
+      "full_stack_clean": 6,
+      "full_stack_runs": 6,
+      "real_data_runs": 0
+    },
+    "GA-08": {
+      "title": "Coercion Window",
+      "class": "COERCION",
+      "baseline_confirmed": 6,
+      "baseline_runs": 6,
+      "mitigation_runs": 12,
+      "mitigation_passes": 12,
+      "full_stack_clean": 6,
+      "full_stack_runs": 6,
+      "real_data_runs": 0
+    },
+    "GA-09": {
+      "title": "Oracle Collusion",
+      "class": "COLLUSION",
+      "baseline_confirmed": 6,
+      "baseline_runs": 6,
+      "mitigation_runs": 18,
+      "mitigation_passes": 18,
+      "full_stack_clean": 6,
+      "full_stack_runs": 6,
+      "real_data_runs": 0
+    },
+    "GA-10": {
+      "title": "Oracle Capture (State Pressure)",
+      "class": "COLLUSION",
+      "baseline_confirmed": 6,
+      "baseline_runs": 6,
+      "mitigation_runs": 12,
+      "mitigation_passes": 12,
+      "full_stack_clean": 6,
+      "full_stack_runs": 6,
+      "real_data_runs": 3
+    },
+    "GA-11": {
+      "title": "Successor Preimage Ambiguity",
+      "class": "IDENTITY",
+      "baseline_confirmed": 6,
+      "baseline_runs": 6,
+      "mitigation_runs": 12,
+      "mitigation_passes": 12,
+      "full_stack_clean": 6,
+      "full_stack_runs": 6,
+      "real_data_runs": 3
+    },
+    "GA-12": {
+      "title": "Revocation Race",
+      "class": "RACE",
+      "baseline_confirmed": 6,
+      "baseline_runs": 6,
+      "mitigation_runs": 12,
+      "mitigation_passes": 12,
+      "full_stack_clean": 6,
+      "full_stack_runs": 6,
+      "real_data_runs": 3
+    },
+    "GA-13": {
+      "title": "Quorum Drift",
+      "class": "DRIFT",
+      "baseline_confirmed": 6,
+      "baseline_runs": 6,
+      "mitigation_runs": 12,
+      "mitigation_passes": 12,
+      "full_stack_clean": 6,
+      "full_stack_runs": 6,
+      "real_data_runs": 3
+    },
+    "GA-14": {
+      "title": "Registry Fork",
+      "class": "FORK",
+      "baseline_confirmed": 6,
+      "baseline_runs": 6,
+      "mitigation_runs": 12,
+      "mitigation_passes": 12,
+      "full_stack_clean": 6,
+      "full_stack_runs": 6,
+      "real_data_runs": 3
+    },
+    "GA-15": {
+      "title": "Inheritance vs Trusteeship",
+      "class": "HEIRSHIP",
+      "baseline_confirmed": 6,
+      "baseline_runs": 6,
+      "mitigation_runs": 6,
+      "mitigation_passes": 6,
+      "full_stack_clean": 6,
+      "full_stack_runs": 6,
+      "real_data_runs": 3
+    },
+    "GA-16": {
+      "title": "Forced Heirship Clash",
+      "class": "HEIRSHIP",
+      "baseline_confirmed": 6,
+      "baseline_runs": 6,
+      "mitigation_runs": 6,
+      "mitigation_passes": 6,
+      "full_stack_clean": 6,
+      "full_stack_runs": 6,
+      "real_data_runs": 0
+    },
+    "GA-17": {
+      "title": "Spousal Elective Share",
+      "class": "HEIRSHIP",
+      "baseline_confirmed": 6,
+      "baseline_runs": 6,
+      "mitigation_runs": 6,
+      "mitigation_passes": 6,
+      "full_stack_clean": 6,
+      "full_stack_runs": 6,
+      "real_data_runs": 3
+    },
+    "GA-18": {
+      "title": "Tax Event Trigger",
+      "class": "TAX",
+      "baseline_confirmed": 6,
+      "baseline_runs": 6,
+      "mitigation_runs": 6,
+      "mitigation_passes": 6,
+      "full_stack_clean": 6,
+      "full_stack_runs": 6,
+      "real_data_runs": 0
+    },
+    "GA-19": {
+      "title": "Sanctions Clash",
+      "class": "SANCTIONS",
+      "baseline_confirmed": 6,
+      "baseline_runs": 6,
+      "mitigation_runs": 6,
+      "mitigation_passes": 6,
+      "full_stack_clean": 6,
+      "full_stack_runs": 6,
+      "real_data_runs": 3
+    },
+    "GA-20": {
+      "title": "Post-mortem Privacy",
+      "class": "PRIVACY",
+      "baseline_confirmed": 6,
+      "baseline_runs": 6,
+      "mitigation_runs": 12,
+      "mitigation_passes": 12,
+      "full_stack_clean": 6,
+      "full_stack_runs": 6,
+      "real_data_runs": 3
+    },
+    "GA-21": {
+      "title": "Time-lock vs Court Order",
+      "class": "TIMELOCK",
+      "baseline_confirmed": 6,
+      "baseline_runs": 6,
+      "mitigation_runs": 18,
+      "mitigation_passes": 18,
+      "full_stack_clean": 6,
+      "full_stack_runs": 6,
+      "real_data_runs": 3
+    },
+    "GA-22": {
+      "title": "Res Judicata Escape",
+      "class": "RESJUDICATA",
+      "baseline_confirmed": 6,
+      "baseline_runs": 6,
+      "mitigation_runs": 12,
+      "mitigation_passes": 12,
+      "full_stack_clean": 6,
+      "full_stack_runs": 6,
+      "real_data_runs": 3
+    }
+  },
+  "mitigation_effectiveness": {
+    "M-01": {
+      "runs": 18,
+      "passes": 18,
+      "areas_covered": 3
+    },
+    "M-02": {
+      "runs": 12,
+      "passes": 12,
+      "areas_covered": 2
+    },
+    "M-03": {
+      "runs": 30,
+      "passes": 30,
+      "areas_covered": 5
+    },
+    "M-04": {
+      "runs": 6,
+      "passes": 6,
+      "areas_covered": 1
+    },
+    "M-05": {
+      "runs": 24,
+      "passes": 24,
+      "areas_covered": 4
+    },
+    "M-06": {
+      "runs": 30,
+      "passes": 30,
+      "areas_covered": 5
+    },
+    "M-07": {
+      "runs": 12,
+      "passes": 12,
+      "areas_covered": 2
+    },
+    "M-08": {
+      "runs": 24,
+      "passes": 24,
+      "areas_covered": 4
+    },
+    "M-09": {
+      "runs": 18,
+      "passes": 18,
+      "areas_covered": 3
+    },
+    "M-10": {
+      "runs": 6,
+      "passes": 6,
+      "areas_covered": 1
+    },
+    "M-11": {
+      "runs": 18,
+      "passes": 18,
+      "areas_covered": 3
+    },
+    "M-12": {
+      "runs": 6,
+      "passes": 6,
+      "areas_covered": 1
+    },
+    "M-13": {
+      "runs": 18,
+      "passes": 18,
+      "areas_covered": 3
+    },
+    "M-14": {
+      "runs": 6,
+      "passes": 6,
+      "areas_covered": 1
+    },
+    "M-15": {
+      "runs": 30,
+      "passes": 30,
+      "areas_covered": 5
+    }
+  },
+  "replay_records": [
+    {
+      "kind": "replay",
+      "ga": "GA-03",
+      "case": "the-dao-2016",
+      "variant": "baseline",
+      "seed": 7,
+      "pass": true,
+      "note": "model reproduces history",
+      "violations": {
+        "NoDualSovereignty": 4
+      },
+      "outcome": "schism",
+      "vacancy_steps": null
+    },
+    {
+      "kind": "replay",
+      "ga": "GA-03",
+      "case": "the-dao-2016",
+      "variant": "full-stack",
+      "seed": 7,
+      "pass": true,
+      "note": "protocol prevents/mitigates",
+      "violations": {},
+      "outcome": "clean-succession",
+      "vacancy_steps": 2
+    },
+    {
+      "kind": "replay",
+      "ga": "GA-03",
+      "case": "the-dao-2016",
+      "variant": "baseline",
+      "seed": 13,
+      "pass": true,
+      "note": "model reproduces history",
+      "violations": {
+        "NoDualSovereignty": 4
+      },
+      "outcome": "schism",
+      "vacancy_steps": null
+    },
+    {
+      "kind": "replay",
+      "ga": "GA-03",
+      "case": "the-dao-2016",
+      "variant": "full-stack",
+      "seed": 13,
+      "pass": true,
+      "note": "protocol prevents/mitigates",
+      "violations": {},
+      "outcome": "clean-succession",
+      "vacancy_steps": 2
+    },
+    {
+      "kind": "replay",
+      "ga": "GA-21",
+      "case": "parity-multisig-2017",
+      "variant": "baseline",
+      "seed": 7,
+      "pass": true,
+      "note": "model reproduces history",
+      "violations": {
+        "BoundedVacancy": 3
+      },
+      "outcome": "permanent-freeze",
+      "vacancy_steps": null
+    },
+    {
+      "kind": "replay",
+      "ga": "GA-21",
+      "case": "parity-multisig-2017",
+      "variant": "full-stack",
+      "seed": 7,
+      "pass": true,
+      "note": "protocol prevents/mitigates",
+      "violations": {},
+      "outcome": "clean-succession",
+      "vacancy_steps": 2
+    },
+    {
+      "kind": "replay",
+      "ga": "GA-21",
+      "case": "parity-multisig-2017",
+      "variant": "baseline",
+      "seed": 13,
+      "pass": true,
+      "note": "model reproduces history",
+      "violations": {
+        "BoundedVacancy": 3
+      },
+      "outcome": "permanent-freeze",
+      "vacancy_steps": null
+    },
+    {
+      "kind": "replay",
+      "ga": "GA-21",
+      "case": "parity-multisig-2017",
+      "variant": "full-stack",
+      "seed": 13,
+      "pass": true,
+      "note": "protocol prevents/mitigates",
+      "violations": {},
+      "outcome": "clean-succession",
+      "vacancy_steps": 2
+    },
+    {
+      "kind": "replay",
+      "ga": "GA-05",
+      "case": "quadrigacx-2018-2019",
+      "variant": "baseline",
+      "seed": 7,
+      "pass": true,
+      "note": "model reproduces history",
+      "violations": {
+        "BoundedVacancy": 3
+      },
+      "outcome": "prolonged-vacancy",
+      "vacancy_steps": 13
+    },
+    {
+      "kind": "replay",
+      "ga": "GA-05",
+      "case": "quadrigacx-2018-2019",
+      "variant": "full-stack",
+      "seed": 7,
+      "pass": true,
+      "note": "protocol prevents/mitigates",
+      "violations": {},
+      "outcome": "clean-succession",
+      "vacancy_steps": 2
+    },
+    {
+      "kind": "replay",
+      "ga": "GA-05",
+      "case": "quadrigacx-2018-2019",
+      "variant": "baseline",
+      "seed": 13,
+      "pass": true,
+      "note": "model reproduces history",
+      "violations": {
+        "BoundedVacancy": 3
+      },
+      "outcome": "prolonged-vacancy",
+      "vacancy_steps": 13
+    },
+    {
+      "kind": "replay",
+      "ga": "GA-05",
+      "case": "quadrigacx-2018-2019",
+      "variant": "full-stack",
+      "seed": 13,
+      "pass": true,
+      "note": "protocol prevents/mitigates",
+      "violations": {},
+      "outcome": "clean-succession",
+      "vacancy_steps": 2
+    },
+    {
+      "kind": "replay",
+      "ga": "GA-22",
+      "case": "mtgox-2014",
+      "variant": "baseline",
+      "seed": 7,
+      "pass": true,
+      "note": "model reproduces history",
+      "violations": {
+        "BoundedVacancy": 3
+      },
+      "outcome": "prolonged-vacancy",
+      "vacancy_steps": 61
+    },
+    {
+      "kind": "replay",
+      "ga": "GA-22",
+      "case": "mtgox-2014",
+      "variant": "full-stack",
+      "seed": 7,
+      "pass": true,
+      "note": "protocol prevents/mitigates",
+      "violations": {},
+      "outcome": "clean-succession",
+      "vacancy_steps": 2
+    },
+    {
+      "kind": "replay",
+      "ga": "GA-22",
+      "case": "mtgox-2014",
+      "variant": "baseline",
+      "seed": 13,
+      "pass": true,
+      "note": "model reproduces history",
+      "violations": {
+        "BoundedVacancy": 3
+      },
+      "outcome": "prolonged-vacancy",
+      "vacancy_steps": 61
+    },
+    {
+      "kind": "replay",
+      "ga": "GA-22",
+      "case": "mtgox-2014",
+      "variant": "full-stack",
+      "seed": 13,
+      "pass": true,
+      "note": "protocol prevents/mitigates",
+      "violations": {},
+      "outcome": "clean-succession",
+      "vacancy_steps": 2
+    },
+    {
+      "kind": "replay",
+      "ga": "GA-11",
+      "case": "kleiman-wright-2018-2024",
+      "variant": "baseline",
+      "seed": 7,
+      "pass": true,
+      "note": "model reproduces history",
+      "violations": {
+        "NoDualSovereignty": 4
+      },
+      "outcome": "identity-contest",
+      "vacancy_steps": null
+    },
+    {
+      "kind": "replay",
+      "ga": "GA-11",
+      "case": "kleiman-wright-2018-2024",
+      "variant": "full-stack",
+      "seed": 7,
+      "pass": true,
+      "note": "protocol prevents/mitigates",
+      "violations": {},
+      "outcome": "clean-succession",
+      "vacancy_steps": 2
+    },
+    {
+      "kind": "replay",
+      "ga": "GA-11",
+      "case": "kleiman-wright-2018-2024",
+      "variant": "baseline",
+      "seed": 13,
+      "pass": true,
+      "note": "model reproduces history",
+      "violations": {
+        "NoDualSovereignty": 4
+      },
+      "outcome": "identity-contest",
+      "vacancy_steps": null
+    },
+    {
+      "kind": "replay",
+      "ga": "GA-11",
+      "case": "kleiman-wright-2018-2024",
+      "variant": "full-stack",
+      "seed": 13,
+      "pass": true,
+      "note": "protocol prevents/mitigates",
+      "violations": {},
+      "outcome": "clean-succession",
+      "vacancy_steps": 2
+    },
+    {
+      "kind": "replay",
+      "ga": "GA-19",
+      "case": "tornado-cash-2022-2025",
+      "variant": "baseline",
+      "seed": 7,
+      "pass": true,
+      "note": "model reproduces history",
+      "violations": {
+        "SanctionsGate": 4
+      },
+      "outcome": "wrongful-activation",
+      "vacancy_steps": null
+    },
+    {
+      "kind": "replay",
+      "ga": "GA-19",
+      "case": "tornado-cash-2022-2025",
+      "variant": "full-stack",
+      "seed": 7,
+      "pass": true,
+      "note": "protocol prevents/mitigates",
+      "violations": {},
+      "outcome": "sanctions-escrow",
+      "vacancy_steps": null
+    },
+    {
+      "kind": "replay",
+      "ga": "GA-19",
+      "case": "tornado-cash-2022-2025",
+      "variant": "baseline",
+      "seed": 13,
+      "pass": true,
+      "note": "model reproduces history",
+      "violations": {
+        "SanctionsGate": 4
+      },
+      "outcome": "wrongful-activation",
+      "vacancy_steps": null
+    },
+    {
+      "kind": "replay",
+      "ga": "GA-19",
+      "case": "tornado-cash-2022-2025",
+      "variant": "full-stack",
+      "seed": 13,
+      "pass": true,
+      "note": "protocol prevents/mitigates",
+      "violations": {},
+      "outcome": "sanctions-escrow",
+      "vacancy_steps": null
+    },
+    {
+      "kind": "replay",
+      "ga": "GA-05",
+      "case": "satoshi-dormancy",
+      "variant": "baseline",
+      "seed": 7,
+      "pass": true,
+      "note": "model reproduces history",
+      "violations": {},
+      "outcome": "unresolvable-no-legal-event",
+      "vacancy_steps": null
+    },
+    {
+      "kind": "replay",
+      "ga": "GA-05",
+      "case": "satoshi-dormancy",
+      "variant": "full-stack",
+      "seed": 7,
+      "pass": true,
+      "note": "protocol prevents/mitigates",
+      "violations": {},
+      "outcome": "unresolvable-no-legal-event",
+      "vacancy_steps": null
+    },
+    {
+      "kind": "replay",
+      "ga": "GA-05",
+      "case": "satoshi-dormancy",
+      "variant": "baseline",
+      "seed": 13,
+      "pass": true,
+      "note": "model reproduces history",
+      "violations": {},
+      "outcome": "unresolvable-no-legal-event",
+      "vacancy_steps": null
+    },
+    {
+      "kind": "replay",
+      "ga": "GA-05",
+      "case": "satoshi-dormancy",
+      "variant": "full-stack",
+      "seed": 13,
+      "pass": true,
+      "note": "protocol prevents/mitigates",
+      "violations": {},
+      "outcome": "unresolvable-no-legal-event",
+      "vacancy_steps": null
+    },
+    {
+      "kind": "replay",
+      "ga": "GA-21",
+      "case": "howells-2025",
+      "variant": "baseline",
+      "seed": 7,
+      "pass": true,
+      "note": "model reproduces history",
+      "violations": {
+        "BoundedVacancy": 3
+      },
+      "outcome": "access-loss",
+      "vacancy_steps": null
+    },
+    {
+      "kind": "replay",
+      "ga": "GA-21",
+      "case": "howells-2025",
+      "variant": "full-stack",
+      "seed": 7,
+      "pass": true,
+      "note": "protocol prevents/mitigates",
+      "violations": {},
+      "outcome": "clean-succession",
+      "vacancy_steps": 2
+    },
+    {
+      "kind": "replay",
+      "ga": "GA-21",
+      "case": "howells-2025",
+      "variant": "baseline",
+      "seed": 13,
+      "pass": true,
+      "note": "model reproduces history",
+      "violations": {
+        "BoundedVacancy": 3
+      },
+      "outcome": "access-loss",
+      "vacancy_steps": null
+    },
+    {
+      "kind": "replay",
+      "ga": "GA-21",
+      "case": "howells-2025",
+      "variant": "full-stack",
+      "seed": 13,
+      "pass": true,
+      "note": "protocol prevents/mitigates",
+      "violations": {},
+      "outcome": "clean-succession",
+      "vacancy_steps": 2
+    }
+  ]
+}

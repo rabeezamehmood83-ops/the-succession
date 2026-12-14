@@ -1,0 +1,171 @@
+{
+  "protocol": "The Succession",
+  "version": "0.1.0",
+  "mitigations": [
+    {
+      "id": "M-01",
+      "name": "Standing Bond",
+      "pillar": "P1-StandingAndBonds",
+      "mechanism": "Any party may dispute succession only by posting a bond denominated in the estate's unit of account. The bond is forfeited if the dispute is dismissed, and returned with yield if upheld. Standing is thus earned with skin-in-the-game instead of granted by a gatekeeper.",
+      "neutralizes": {"STANDING": "full", "FORUM": "partial", "VACANCY": "partial"},
+      "threats": ["GA-01", "GA-02", "GA-07"],
+      "parameters": {"bond_multiple": "k x expected cost of a full dispute cycle", "yield_on_uphold": "0.05-0.15 of bond per dispute cycle"},
+      "cost_units": "capital lockup during dispute window",
+      "residual_risk": "Wealthy grief actors can still afford bonds; bond sizing must scale with estate value."
+    },
+    {
+      "id": "M-02",
+      "name": "Forum Pre-commitment",
+      "pillar": "P1-StandingAndBonds",
+      "mechanism": "The trust root pre-commits, at genesis of the succession registry, to a designated forum (or a ranked list of forums) and a governing-law clause. Disputes are only recognized by the on-chain judiciary when channelled through the pre-committed forum, eliminating forum shopping after the fact.",
+      "neutralizes": {"FORUM": "full", "SCHISM": "full"},
+      "threats": ["GA-02", "GA-06"],
+      "parameters": {"forum_ranked_list": "1-3 forums", "governing_law": "single jurisdiction"},
+      "cost_units": "one-time legal drafting",
+      "residual_risk": "The pre-committed forum itself may be captured or may decline jurisdiction."
+    },
+    {
+      "id": "M-03",
+      "name": "Ruling Commit-Reveal with Oracle-set Snapshot",
+      "pillar": "P2-RulingsDiversityGates",
+      "mechanism": "Oracle set membership is snapshotted when a dispute is raised; rulings are committed (hash) during the dispute window and revealed only after the window closes.",
+      "neutralizes": {"DRIFT": "full", "PRIVACY": "full", "SCHISM": "partial", "COLLUSION": "partial"},
+      "threats": ["GA-03", "GA-09", "GA-13", "GA-20"],
+      "parameters": {"commit_window_steps": 2, "reveal_delay_steps": 1},
+      "cost_units": "one extra dispute cycle latency",
+      "residual_risk": "Post-reveal coordination is still possible; commit-reveal narrows but does not close the collusion surface."
+    },
+    {
+      "id": "M-04",
+      "name": "Emergency Dual-Key with Post-hoc Review",
+      "pillar": "P3-DelayedFinality",
+      "mechanism": "The emergency clause never bypasses the legality gate. An emergency activation requires two independent keys (protocol council + legal oracle quorum) AND is automatically queued for post-hoc review; if review rejects, the emergency activation is rolled back to escrow, never silently retained.",
+      "neutralizes": {"COLLUSION": "full"},
+      "threats": ["GA-04"],
+      "parameters": {"review_delay_steps": 1, "rollback_target": "escrow-not-original-holder"},
+      "cost_units": "one review cycle latency in emergencies",
+      "residual_risk": "Rollback to escrow still briefly moves assets; a captured council plus captured quorum defeats it."
+    },
+    {
+      "id": "M-05",
+      "name": "Oracle Staking and Slashing",
+      "pillar": "P2-RulingsDiversityGates",
+      "mechanism": "Legal oracles post stake. A ruling later proven false (by a higher court reversing the recognized forum, or by proof of collusion) slashes the stake to the estate. Collusion becomes uneconomic when the required bribe exceeds the stake times the detection probability.",
+      "neutralizes": {"COLLUSION": "full", "COERCION": "partial"},
+      "threats": ["GA-04", "GA-09", "GA-10"],
+      "parameters": {"stake_multiple": ">= 10x bribe estimate", "detection_assumption": "0.3-0.8"},
+      "cost_units": "permanent capital lockup per oracle",
+      "residual_risk": "State-level coercion of oracles is not deterred by money alone (see M-06)."
+    },
+    {
+      "id": "M-06",
+      "name": "Jurisdictional Diversity Requirement",
+      "pillar": "P2-RulingsDiversityGates",
+      "mechanism": "A valid legal-event quorum must span a minimum number of distinct jurisdictions with no common supervising authority. A quorum confined to one jurisdiction, however large, cannot confirm death or incapacity for succession purposes.",
+      "neutralizes": {"COLLUSION": "partial", "SCHISM": "partial", "FORUM": "partial", "DRIFT": "partial"},
+      "threats": ["GA-03", "GA-06", "GA-10"],
+      "parameters": {"min_jurisdictions": 2, "max_shared_supervisor": 0},
+      "cost_units": "operational overhead of a multi-country oracle set",
+      "residual_risk": "Two jurisdictions may still issue conflicting rulings (schism); diversity limits capture, not conflict."
+    },
+    {
+      "id": "M-07",
+      "name": "Challenge Escalation Deadline",
+      "pillar": "P1-StandingAndBonds",
+      "mechanism": "Every dispute has a hard escalation ladder: open -> committed -> revealed -> resolved, each step with a maximum duration. A dispute that stalls past the ladder's total length is auto-dismissed with bond forfeiture. Grief cannot park an estate in dispute indefinitely.",
+      "neutralizes": {"STANDING": "partial", "RESJUDICATA": "partial"},
+      "threats": ["GA-01", "GA-22"],
+      "parameters": {"ladder_total_steps": 6},
+      "cost_units": "none (pure deadline logic)",
+      "residual_risk": "A legitimately slow legal system may need longer than the ladder allows; ladder length is a governance parameter."
+    },
+    {
+      "id": "M-08",
+      "name": "Custody Ceremony: Distributed Shards, Duress Keys, Dead-man Trigger",
+      "pillar": "P4-CustodyEstateMechanics",
+      "mechanism": "Root keys are sharded across independent custodians with a reconstruction threshold; a dead-man schedule pre-triggers the legal determination event on silence; duress keys open an alarm state that freezes activation instead of executing it. Custody loss (Parity, QuadrigaCX, Howells) becomes recoverable by ceremony, not by luck.",
+      "neutralizes": {"VACANCY": "full", "COERCION": "full", "TIMELOCK": "full"},
+      "threats": ["GA-05", "GA-07", "GA-08", "GA-21"],
+      "parameters": {"shard_threshold": "e.g. 3-of-5", "deadman_schedule_steps": 3, "duress_key_behavior": "alarm-freeze"},
+      "cost_units": "custodian fees; ceremony opsec",
+      "residual_risk": "Custodian collusion below the threshold is safe; collusion above it is game over (mitigate with geographic and legal diversity)."
+    },
+    {
+      "id": "M-09",
+      "name": "Activation Delay with Total Ordering",
+      "pillar": "P3-DelayedFinality",
+      "mechanism": "Successor activation is ordered strictly after the dispute window and any revocation transaction. Revocation during the pending window wins; activation always lands at a deterministic step. Races between revoke and activate become impossible by ordering, not by litigation.",
+      "neutralizes": {"RACE": "full", "VACANCY": "partial", "TIMELOCK": "partial"},
+      "threats": ["GA-05", "GA-12", "GA-21"],
+      "parameters": {"activation_delay_steps": 1, "ordering": "revoke-before-activate"},
+      "cost_units": "constant extra latency on every succession",
+      "residual_risk": "The delay is bounded and small; it cannot substitute for the legality gate."
+    },
+    {
+      "id": "M-10",
+      "name": "Successor Identity Binding",
+      "pillar": "P4-CustodyEstateMechanics",
+      "mechanism": "The registry binds the successor to BOTH a key fingerprint AND a hash of the legal person (individual, trust, or entity with its constituting documents). Key possession alone proves nothing; legal identity alone proves nothing. Both must resolve to the same registry entry.",
+      "neutralizes": {"IDENTITY": "full"},
+      "threats": ["GA-11"],
+      "parameters": {"binding": "key_fingerprint + legal_person_hash", "rebinding": "requires new legality-gate cycle"},
+      "cost_units": "one-time identity attestation",
+      "residual_risk": "Legal person hash depends on jurisdictional document formats; standardization is an open work item."
+    },
+    {
+      "id": "M-11",
+      "name": "Canonical Registry with Zero-Knowledge Entitlement",
+      "pillar": "P4-CustodyEstateMechanics",
+      "mechanism": "Exactly one canonical succession registry exists per protocol instance; any fork of the registry is by definition not the registry. Entitlement proofs are zero-knowledge: a successor proves registry membership without revealing estate size, beneficiary relations, or ruling contents.",
+      "neutralizes": {"FORK": "full", "PRIVACY": "partial", "IDENTITY": "partial"},
+      "threats": ["GA-11", "GA-14", "GA-20"],
+      "parameters": {"canonical_source": "single contract / single notarized state root"},
+      "cost_units": "ZK circuit engineering (one-time)",
+      "residual_risk": "If the canonical contract itself is paused or destroyed, the protocol must have a re-genesis covenant (see GOVERNANCE.md)."
+    },
+    {
+      "id": "M-12",
+      "name": "Trusteeship Presumption",
+      "pillar": "P4-CustodyEstateMechanics",
+      "mechanism": "Succession transfers trusteeship, not absolute beneficial ownership: the successor holds estate assets as successor-trustee for a defined class of beneficiaries encoded at genesis. This defuses the inheritance-vs-custody characterization conflict before it arises in court.",
+      "neutralizes": {"HEIRSHIP": "full"},
+      "threats": ["GA-15"],
+      "parameters": {"trust_form": "jurisdiction-specific wrapper at genesis"},
+      "cost_units": "trust establishment and maintenance",
+      "residual_risk": "The wrapper lives in one jurisdiction; the trusteeship presumption is only as strong as that jurisdiction's recognition."
+    },
+    {
+      "id": "M-13",
+      "name": "Statutory Reserve Escrow",
+      "pillar": "P4-CustodyEstateMechanics",
+      "mechanism": "A fraction of the estate is escrowed at genesis to satisfy forced-heirship claims, elective shares, and estate tax across the pre-committed forum's law. Post-transfer claims are paid from the reserve, never from principal already in succession.",
+      "neutralizes": {"HEIRSHIP": "full", "TAX": "full"},
+      "threats": ["GA-16", "GA-17", "GA-18"],
+      "parameters": {"reserve_fraction": "0.05-0.40 depending on forum law", "revaluation": "annual"},
+      "cost_units": "liquidity drag on the estate",
+      "residual_risk": "Undersized reserves for unusual claim patterns; reserve sizing is a legal-engineering estimate."
+    },
+    {
+      "id": "M-14",
+      "name": "Sanctions Gate",
+      "pillar": "P2-RulingsDiversityGates",
+      "mechanism": "Before any activation, the designated successor is screened against a sanctions oracle. A sanctioned successor cannot receive activation; the estate flows to a neutral escrow pending delisting or re-designation. The gate is a check at the door, not a confiscation.",
+      "neutralizes": {"SANCTIONS": "full"},
+      "threats": ["GA-19"],
+      "parameters": {"screening_source": "multi-list union (UN, OFAC, EU, UK)", "review_cycle_steps": 3},
+      "cost_units": "screening oracle operation",
+      "residual_risk": "Sanctions lists are political instruments; delisting (Tornado Cash, March 2025) shows the gate must be reversible, which escrow preserves."
+    },
+    {
+      "id": "M-15",
+      "name": "Finality Attestation (On-chain Res Judicata)",
+      "pillar": "P3-DelayedFinality",
+      "mechanism": "A resolved dispute receives a finality attestation binding the protocol's canonical registry to the outcome. No later forum, ruling, or fork can reopen the question against the canonical registry. Relitigation is refused at the door, mirroring res judicata.",
+      "neutralizes": {"SCHISM": "full", "RESJUDICATA": "full", "FORK": "partial", "TIMELOCK": "partial", "RACE": "partial"},
+      "threats": ["GA-03", "GA-12", "GA-14", "GA-21", "GA-22"],
+      "parameters": {"attestation_requires": "diverse quorum + dispute window + no pending appeal"},
+      "cost_units": "one attestation cycle latency",
+      "residual_risk": "A state that rejects the attestation's legitimacy can still attack the custodians; finality is protocol-internal."
+    }
+  ]
+}

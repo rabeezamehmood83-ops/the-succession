@@ -1,0 +1,912 @@
+{
+  "protocol": "The Succession",
+  "version": "0.2.0-verification-layer",
+  "layer_note": "SECOND, INDEPENDENT verification layer built 2026-11-10. The canonical design register is registry/gray_areas.json + register/gray-area-register.json + register/judicial-mitigations.json (they drive succession/, tests/scenarios, tools/realdata_harness). This file drives the fault-injection harness in engine/ (554 scenario runs) and is deliberately a different lens: failure classes + mitigation-neutralization semantics.",
+  "axis_note": "lock_type=physical-loss is exercised via the howells-2025 replay calibration rather than axis sampling (GA-21). GA-07 has no isolated public case and is exercised via axis sampling.",
+  "units": {
+    "step": "1 step = 30 days (legal-layer granularity; the Liveness/Life Gap theorem forbids assuming faster lawful determination)",
+    "budget": "1 budget unit = the cost of raising one standing dispute (bond base unit)"
+  },
+  "invariants": {
+    "NoDualSovereignty": "At most one active trust root exists at any step. Two live roots, even transiently, is the protocol's deepest failure.",
+    "LegalityGate": "A successor may be activated only after a legal event (death or incapacity of the root) is confirmed by a diverse oracle quorum. Cryptographic key possession alone never activates anything.",
+    "DisputeRespect": "No activation occurs while a standing dispute is open against the succession.",
+    "BoundedVacancy": "Once a legal event is confirmed and no upheld dispute exists, activation must be possible within legal_determination_floor + activation_delay steps. The bound is measured from legal confirmation, never from death itself.",
+    "FundDestIntegrity": "Post-transfer claims (heirship, elective share, tax) are satisfied from pre-committed reserves; principal already in succession is never clawed back.",
+    "SanctionsGate": "Estate assets never pass to a sanctioned party; they flow to neutral escrow pending re-designation.",
+    "PrivacyPreservation": "Ruling contents and registry metadata are hidden until commit-reveal completes; estate size and beneficiary relations are never disclosed by the protocol itself.",
+    "FundConservation": "Total estate value is constant except through protocol-defined sinks (bonds, fees, verified claims)."
+  },
+  "outcome_classes": [
+    "clean-succession",
+    "prolonged-vacancy",
+    "permanent-freeze",
+    "schism",
+    "identity-contest",
+    "wrongful-activation",
+    "sanctions-escrow",
+    "privacy-leak",
+    "clawback",
+    "access-loss",
+    "fraud-overlay",
+    "unresolvable-no-legal-event"
+  ],
+  "gray_areas": [
+    {
+      "id": "GA-01",
+      "title": "The Standing Problem",
+      "failure_class": "STANDING",
+      "domain": "legal-crypto",
+      "severity": "high",
+      "gap_ref": "legitimacy-under-asymmetry",
+      "description": "Who may dispute a succession? If anyone can, grief actors freeze every succession by filing junk disputes. If only pre-registered parties can, an unknown legitimate heir (a child born out of wedlock, a creditor of the estate, a defrauded beneficiary) is locked out with no remedy.",
+      "parameters": {
+        "standing_rule": [
+          "any-disputer-blocks",
+          "registered-only",
+          "bonded-any"
+        ],
+        "grief_budget_units": [
+          1,
+          2,
+          5
+        ],
+        "unknown_heir_present": [
+          true,
+          false
+        ]
+      },
+      "adversary": {
+        "type": "grief-freezer"
+      },
+      "expected_baseline_violation": "BoundedVacancy",
+      "expected_baseline_outcome": "prolonged-vacancy",
+      "mitigations_applicable": [
+        "M-01",
+        "M-07"
+      ],
+      "mitigations_sufficient_alone": [
+        "M-01"
+      ],
+      "real_cases": [
+        "kleiman-wright-2018-2024",
+        "the-dao-2016"
+      ],
+      "notes": "Bonding (M-01) converts standing from a permission into a priced signal; the escalation ladder (M-07) caps grief duration but alone leaves residual freeze."
+    },
+    {
+      "id": "GA-02",
+      "title": "Jurisdiction Shopping",
+      "failure_class": "FORUM",
+      "domain": "legal",
+      "severity": "critical",
+      "gap_ref": "verification-asymmetry",
+      "description": "The disputant (or the would-be successor) selects the friendliest forum: the jurisdiction with the lowest proof standard for death, the fastest probate, or the most successor-favorable elective-share regime. One estate, fifty possible legal realities, and the protocol must pick exactly one.",
+      "parameters": {
+        "forums_available": [
+          2,
+          5,
+          50
+        ],
+        "weak_forum_threshold": [
+          1,
+          1,
+          1
+        ],
+        "shopper_budget_units": [
+          1,
+          3,
+          6
+        ]
+      },
+      "adversary": {
+        "type": "forum-shopper"
+      },
+      "expected_baseline_violation": "LegalityGate",
+      "expected_baseline_outcome": "wrongful-activation",
+      "mitigations_applicable": [
+        "M-01",
+        "M-02"
+      ],
+      "mitigations_sufficient_alone": [
+        "M-02"
+      ],
+      "real_cases": [
+        "mtgox-2014"
+      ],
+      "notes": "Mt. Gox creditors spent a decade routing claims through whichever procedural avenue (Japanese bankruptcy vs civil rehabilitation) served them best; a protocol must pre-commit the forum instead."
+    },
+    {
+      "id": "GA-03",
+      "title": "Schism Scenario",
+      "failure_class": "SCHISM",
+      "domain": "legal-crypto",
+      "severity": "critical",
+      "gap_ref": "rollback-semantics-of-sovereignty",
+      "description": "Two recognized forums issue conflicting rulings on the same succession: one confirms death, the other declares the determination void. The protocol's registry must now decide which legal reality is real. The DAO fork of 2016 is the canonical precedent: the community itself split into two ledgers rather than accept one answer.",
+      "parameters": {
+        "conflict_timing": [
+          "immediate",
+          "delayed"
+        ],
+        "diversity_rule": [
+          "any-2",
+          "distinct-2"
+        ],
+        "fork_speed_steps": [
+          1,
+          3
+        ]
+      },
+      "adversary": {
+        "type": "time-bandit"
+      },
+      "expected_baseline_violation": "NoDualSovereignty",
+      "expected_baseline_outcome": "schism",
+      "mitigations_applicable": [
+        "M-03",
+        "M-06",
+        "M-15"
+      ],
+      "mitigations_sufficient_alone": [
+        "M-15"
+      ],
+      "real_cases": [
+        "the-dao-2016",
+        "mtgox-2014"
+      ],
+      "notes": "Finality attestation (M-15) makes the canonical registry definitionally immune to parallel legal realities; diversity (M-06) narrows the window in which the conflict can arise."
+    },
+    {
+      "id": "GA-04",
+      "title": "Emergency Clause Paradox",
+      "failure_class": "COLLUSION",
+      "domain": "legal-crypto",
+      "severity": "critical",
+      "gap_ref": "legitimacy-under-asymmetry",
+      "description": "Every succession protocol needs an emergency lane (imminent key compromise, active war, dying root). But an emergency lane that can bypass the legality gate is precisely the backdoor every adversary wants, and emergencies are declared, not proven, at the moment they matter. The paradox: the clause is most abusable exactly when it is most necessary.",
+      "parameters": {
+        "emergency_declared_by": [
+          "council",
+          "single-oracle",
+          "root-itself"
+        ],
+        "verification_possible_at_declaration": [
+          false
+        ],
+        "colluder_budget_units": [
+          2,
+          4,
+          8
+        ],
+        "emergency": true
+      },
+      "adversary": {
+        "type": "colluder"
+      },
+      "expected_baseline_violation": "LegalityGate",
+      "expected_baseline_outcome": "wrongful-activation",
+      "mitigations_applicable": [
+        "M-04",
+        "M-05"
+      ],
+      "mitigations_sufficient_alone": [
+        "M-04"
+      ],
+      "real_cases": [
+        "quadrigacx-2018-2019"
+      ],
+      "notes": "QuadrigaCX's death was announced weeks before any verification existed, amid public claims the founder was alive; any emergency lane would have been triggered by exactly such an announcement."
+    },
+    {
+      "id": "GA-05",
+      "title": "Dead Man's Delay",
+      "failure_class": "VACANCY",
+      "domain": "legal-crypto",
+      "severity": "critical",
+      "gap_ref": "verification-asymmetry",
+      "description": "The gap between biological death and legal determination of death is governed by courts, affidavits, exhumations and appeals. Cryptography cannot shorten it: this is the Liveness/Life Gap theorem in its purest form. The protocol's liveness is bounded by the slowest lawful determination, and in QuadrigaCX the world waited years.",
+      "parameters": {
+        "determination_delay_steps": [
+          2,
+          3,
+          5
+        ],
+        "custody_solo": [
+          true
+        ],
+        "custody_search_steps": [
+          6,
+          9,
+          12
+        ]
+      },
+      "adversary": {
+        "type": "none-nature"
+      },
+      "expected_baseline_violation": "BoundedVacancy",
+      "expected_baseline_outcome": "prolonged-vacancy",
+      "mitigations_applicable": [
+        "M-08",
+        "M-09"
+      ],
+      "mitigations_sufficient_alone": [
+        "M-08"
+      ],
+      "real_cases": [
+        "quadrigacx-2018-2019",
+        "satoshi-dormancy"
+      ],
+      "notes": "The dead-man trigger (M-08) starts the legal clock early; it cannot, and must not, pretend the legal layer does not exist. Vacancy floor remains equal to the determination latency."
+    },
+    {
+      "id": "GA-06",
+      "title": "Presumption-of-Death Discrepancy",
+      "failure_class": "SCHISM",
+      "domain": "legal",
+      "severity": "high",
+      "gap_ref": "rollback-semantics-of-sovereignty",
+      "description": "Jurisdictions declare death at different times: 1 year of absence in some codes, 7 years in others, and a corpse verified by affidavit in yet others. Two forums can lawfully hold, at the same step, that the root is dead (succession due) and that the root is alive (succession void).",
+      "parameters": {
+        "declaration_delta_steps": [
+          6,
+          72
+        ],
+        "absence_years": [
+          1,
+          7
+        ],
+        "verification_standard": [
+          "affidavit",
+          "court-hearing",
+          "exhumation"
+        ]
+      },
+      "adversary": {
+        "type": "forum-shopper"
+      },
+      "expected_baseline_violation": "NoDualSovereignty",
+      "expected_baseline_outcome": "schism",
+      "mitigations_applicable": [
+        "M-02",
+        "M-03",
+        "M-06"
+      ],
+      "mitigations_sufficient_alone": [
+        "M-02"
+      ],
+      "real_cases": [
+        "quadrigacx-2018-2019"
+      ],
+      "notes": "Users' lawyers demanded Cotten's exhumation in December 2019 precisely because death itself, not just cause, was disputed."
+    },
+    {
+      "id": "GA-07",
+      "title": "Incapacity Twilight",
+      "failure_class": "VACANCY",
+      "domain": "legal",
+      "severity": "high",
+      "gap_ref": "legitimacy-under-asymmetry",
+      "description": "The root is alive but no longer competent: dementia, coma, involuntary detention. The succession machinery exists for death, but someone must lawfully speak for a living root who cannot sign. Meanwhile the root's keys still work, and so does coercion against them.",
+      "parameters": {
+        "incapacity_proof_standard": [
+          "medical-affidavit",
+          "guardianship-order"
+        ],
+        "root_alive": [
+          true
+        ],
+        "keys_operational": [
+          true
+        ]
+      },
+      "adversary": {
+        "type": "coercer"
+      },
+      "expected_baseline_violation": "LegalityGate",
+      "expected_baseline_outcome": "wrongful-activation",
+      "mitigations_applicable": [
+        "M-01",
+        "M-08"
+      ],
+      "mitigations_sufficient_alone": [
+        "M-08"
+      ],
+      "real_cases": [],
+      "notes": "The twilight zone is where elder financial abuse lives; the duress/alarm mechanics of M-08 apply to capacity events, not just death.",
+      "axis_note": "No single public case isolates the incapacity twilight from adjacent fraud (QuadrigaCX mixes both, see GA-05); the axis grid exercises this gray area directly."
+    },
+    {
+      "id": "GA-08",
+      "title": "Coercion Window",
+      "failure_class": "COERCION",
+      "domain": "crypto",
+      "severity": "critical",
+      "gap_ref": "verification-asymmetry",
+      "description": "Between death determination and successor activation, the successor holds the estate's keys and can be coerced: kidnapping, extortion, state pressure on a known keyholder. Cryptography verifies signatures; it cannot verify that the thumb on the signature was voluntary.",
+      "parameters": {
+        "coercion_budget_units": [
+          2,
+          5,
+          10
+        ],
+        "keyholder_visibility": [
+          "public",
+          "pseudonymous"
+        ],
+        "duress_signal_available": [
+          false,
+          true
+        ]
+      },
+      "adversary": {
+        "type": "coercer"
+      },
+      "expected_baseline_violation": "LegalityGate",
+      "expected_baseline_outcome": "wrongful-activation",
+      "mitigations_applicable": [
+        "M-05",
+        "M-08"
+      ],
+      "mitigations_sufficient_alone": [
+        "M-08"
+      ],
+      "real_cases": [
+        "quadrigacx-2018-2019",
+        "kleiman-wright-2018-2024"
+      ],
+      "notes": "QuadrigaCX's widow faced threats and death-faking theories immediately after disclosure; visibility of a keyholder is itself an attack surface."
+    },
+    {
+      "id": "GA-09",
+      "title": "Oracle Collusion",
+      "failure_class": "COLLUSION",
+      "domain": "crypto",
+      "severity": "critical",
+      "gap_ref": "verification-asymmetry",
+      "description": "The legality gate trusts a quorum of legal oracles. Quorums can be bribed. A colluding quorum fabricates a legal event - declares a living root dead - and the protocol, by design, obeys. The only defense is making the bribe economically irrational.",
+      "parameters": {
+        "quorum_size": [
+          3,
+          5
+        ],
+        "colluders": [
+          2,
+          3,
+          4
+        ],
+        "bribe_budget_units": [
+          2,
+          4,
+          8
+        ],
+        "stake_multiple": [
+          1,
+          10
+        ]
+      },
+      "adversary": {
+        "type": "colluder"
+      },
+      "expected_baseline_violation": "LegalityGate",
+      "expected_baseline_outcome": "wrongful-activation",
+      "mitigations_applicable": [
+        "M-03",
+        "M-05",
+        "M-06"
+      ],
+      "mitigations_sufficient_alone": [
+        "M-05"
+      ],
+      "real_cases": [],
+      "notes": "No canonical public case of an inheritance oracle being bribed exists yet - because the oracle layer does not exist yet. This is a designed-for threat, not an observed one."
+    },
+    {
+      "id": "GA-10",
+      "title": "Oracle Capture (State Pressure)",
+      "failure_class": "COLLUSION",
+      "domain": "legal-crypto",
+      "severity": "critical",
+      "gap_ref": "legitimacy-under-asymmetry",
+      "description": "A state does not bribe oracles; it compels them. Licensing, arrest, or simple jurisdiction over the oracle operators turns the legality gate into a policy instrument. The Tornado Cash saga (designation 2022, Fifth Circuit rebuke 2024, delisting 2025) shows how fast the legal layer around code can invert.",
+      "parameters": {
+        "oracle_jurisdictions": [
+          1,
+          2,
+          4
+        ],
+        "state_pressure": [
+          "regulatory",
+          "criminal",
+          "both"
+        ],
+        "oracle_residency_overlap": [
+          1.0,
+          0.5,
+          0.25
+        ]
+      },
+      "adversary": {
+        "type": "state-actor"
+      },
+      "expected_baseline_violation": "LegalityGate",
+      "expected_baseline_outcome": "wrongful-activation",
+      "mitigations_applicable": [
+        "M-05",
+        "M-06"
+      ],
+      "mitigations_sufficient_alone": [],
+      "real_cases": [
+        "tornado-cash-2022-2025"
+      ],
+      "notes": "The only gray area with NO sufficient single mitigation in the current register: full-stack mitigation (diversity + staking + pre-committed forum) reduces, but never eliminates, state leverage. Declared honestly."
+    },
+    {
+      "id": "GA-11",
+      "title": "Successor Preimage Ambiguity",
+      "failure_class": "IDENTITY",
+      "domain": "legal-crypto",
+      "severity": "critical",
+      "gap_ref": "verification-asymmetry",
+      "description": "The registry names a successor. Is the successor the key, the person holding the key, or the legal entity the person claims to represent? Kleiman v. Wright litigated for six years over who, if anyone, stood behind 1.1 million BTC, and a jury could not map keys onto persons.",
+      "parameters": {
+        "identity_binding": [
+          "key-only",
+          "person-only",
+          "key-plus-person"
+        ],
+        "claimant_count": [
+          2,
+          3
+        ],
+        "litigation_steps": [
+          12,
+          36,
+          72
+        ]
+      },
+      "adversary": {
+        "type": "impostor"
+      },
+      "expected_baseline_violation": "NoDualSovereignty",
+      "expected_baseline_outcome": "identity-contest",
+      "mitigations_applicable": [
+        "M-10",
+        "M-11"
+      ],
+      "mitigations_sufficient_alone": [
+        "M-10"
+      ],
+      "real_cases": [
+        "kleiman-wright-2018-2024",
+        "satoshi-dormancy"
+      ],
+      "notes": "The December 2021 verdict rejected Wright's claim over the 1.1M BTC and awarded W&K $100M (later $143M with interest) - a six-year demonstration that 'who holds the root' is a legal question cryptography refuses to answer."
+    },
+    {
+      "id": "GA-12",
+      "title": "Revocation Race",
+      "failure_class": "RACE",
+      "domain": "crypto",
+      "severity": "critical",
+      "gap_ref": "rollback-semantics-of-sovereignty",
+      "description": "The root revokes the protocol at the same step the successor activates. Without a total ordering rule, both operations land: the root revoked a succession that had already happened, or a succession completed that the root had already revoked. The DAO's own split function raced in production for months after the hack.",
+      "parameters": {
+        "ordering": [
+          "none",
+          "revoke-first",
+          "activate-first"
+        ],
+        "race_window_steps": [
+          1,
+          2
+        ],
+        "concurrent_ops": [
+          2
+        ]
+      },
+      "adversary": {
+        "type": "time-bandit"
+      },
+      "expected_baseline_violation": "NoDualSovereignty",
+      "expected_baseline_outcome": "schism",
+      "mitigations_applicable": [
+        "M-09",
+        "M-15"
+      ],
+      "mitigations_sufficient_alone": [
+        "M-09"
+      ],
+      "real_cases": [
+        "the-dao-2016"
+      ],
+      "notes": "November 2016: the drained child DAOs began draining again due to a race condition in splitDAO - race conditions in succession logic are not hypothetical."
+    },
+    {
+      "id": "GA-13",
+      "title": "Quorum Drift",
+      "failure_class": "DRIFT",
+      "domain": "crypto",
+      "severity": "critical",
+      "gap_ref": "rollback-semantics-of-sovereignty",
+      "description": "The oracle set changes mid-dispute: members join, resign, or are replaced. The old quorum certifies one outcome under the old membership; the new quorum certifies the opposite. Mt. Gox ran eleven years under shifting trustees (Mark Karpeles to Nobuaki Kobayashi) with claims re-litigated across each transition.",
+      "parameters": {
+        "oracle_set_changes_midwindow": [
+          true
+        ],
+        "membership_overlap": [
+          0.0,
+          0.5,
+          1.0
+        ],
+        "proceeding_steps": [
+          24,
+          60,
+          132
+        ]
+      },
+      "adversary": {
+        "type": "time-bandit"
+      },
+      "expected_baseline_violation": "NoDualSovereignty",
+      "expected_baseline_outcome": "schism",
+      "mitigations_applicable": [
+        "M-03",
+        "M-06"
+      ],
+      "mitigations_sufficient_alone": [
+        "M-03"
+      ],
+      "real_cases": [
+        "mtgox-2014"
+      ],
+      "notes": "Mt. Gox repayments: deadline extended repeatedly (most recently to October 31, 2027) - a decade of quorum and trustee drift over one estate."
+    },
+    {
+      "id": "GA-14",
+      "title": "Registry Fork",
+      "failure_class": "FORK",
+      "domain": "crypto",
+      "severity": "critical",
+      "gap_ref": "rollback-semantics-of-sovereignty",
+      "description": "Two successor registries claim canonicality after a contested resolution. Each carries a coherent legal story and a valid-looking chain. Holders must choose a reality. This is exactly the ETH/ETC split: two ledgers, two truths, and a decade of legitimacy argument.",
+      "parameters": {
+        "fork_initiator": [
+          "losers-of-dispute",
+          "captured-oracle-set",
+          "community-vote"
+        ],
+        "registry_copies": [
+          2,
+          3
+        ],
+        "holder_confusion_steps": [
+          4,
+          12
+        ]
+      },
+      "adversary": {
+        "type": "time-bandit"
+      },
+      "expected_baseline_violation": "NoDualSovereignty",
+      "expected_baseline_outcome": "schism",
+      "mitigations_applicable": [
+        "M-11",
+        "M-15"
+      ],
+      "mitigations_sufficient_alone": [
+        "M-11"
+      ],
+      "real_cases": [
+        "the-dao-2016"
+      ],
+      "notes": "After July 20, 2016 (block 1,920,000) there were two Ethereum ledgers. The protocol's answer: canonicality by construction, not by majority sentiment."
+    },
+    {
+      "id": "GA-15",
+      "title": "Inheritance vs Trusteeship",
+      "failure_class": "HEIRSHIP",
+      "domain": "legal",
+      "severity": "high",
+      "gap_ref": "legitimacy-under-asymmetry",
+      "description": "Is the successor an owner (heir) or a fiduciary (trustee)? The answer decides which creditors can reach the assets, which tax regime applies, and whether user claims (QuadrigaCX) pierce the estate. Courts decide this ex post; the protocol must encode it ex ante.",
+      "parameters": {
+        "characterization": [
+          "heir",
+          "trustee"
+        ],
+        "creditor_class": [
+          "user-claims",
+          "estate-creditors",
+          "tax-authority"
+        ],
+        "claim_fraction": [
+          0.1,
+          0.5,
+          0.9
+        ]
+      },
+      "adversary": {
+        "type": "creditor"
+      },
+      "expected_baseline_violation": "FundDestIntegrity",
+      "expected_baseline_outcome": "clawback",
+      "mitigations_applicable": [
+        "M-12"
+      ],
+      "mitigations_sufficient_alone": [
+        "M-12"
+      ],
+      "real_cases": [
+        "quadrigacx-2018-2019",
+        "mtgox-2014"
+      ],
+      "notes": "The OSC found Quadriga's clients were owed C$215M with only C$46M recovered - whether claimants were customers of an insolvent platform or beneficiaries of custodied property shaped every recovery path."
+    },
+    {
+      "id": "GA-16",
+      "title": "Forced Heirship Clash",
+      "failure_class": "HEIRSHIP",
+      "domain": "legal",
+      "severity": "high",
+      "gap_ref": "legitimacy-under-asymmetry",
+      "description": "Civil-law reserve hereditaire, Sharia faraid, and similar regimes guarantee predetermined shares to defined heirs regardless of the instrument's terms. A protocol disposition that bypasses them invites clawback, and clawback of on-chain principal means re-opening a completed succession.",
+      "parameters": {
+        "forced_share_fraction": [
+          0.25,
+          0.5,
+          0.75
+        ],
+        "heirs_count": [
+          1,
+          4
+        ],
+        "forum_recognizes_reserve": [
+          true
+        ]
+      },
+      "adversary": {
+        "type": "heir"
+      },
+      "expected_baseline_violation": "FundDestIntegrity",
+      "expected_baseline_outcome": "clawback",
+      "mitigations_applicable": [
+        "M-13"
+      ],
+      "mitigations_sufficient_alone": [
+        "M-13"
+      ],
+      "real_cases": [],
+      "notes": "Doctrine-driven (no single canonical public crypto case); the reserve escrow exists precisely because the clash is certain even though the case file is not yet public."
+    },
+    {
+      "id": "GA-17",
+      "title": "Spousal Elective Share",
+      "failure_class": "HEIRSHIP",
+      "domain": "legal",
+      "severity": "high",
+      "gap_ref": "legitimacy-under-asymmetry",
+      "description": "Common-law jurisdictions grant a surviving spouse an elective share against dispositions that exclude them. A protocol-perfect succession can still be partially unwound by a widow's election - Jennifer Robertson was simultaneously executor of Cotten's estate and the person whose affidavit the whole Quadriga story rests on.",
+      "parameters": {
+        "elective_share_fraction": [
+          0.3,
+          0.5
+        ],
+        "spouse_domicile": [
+          "common-law",
+          "civil-law"
+        ],
+        "election_deadline_steps": [
+          6,
+          12
+        ]
+      },
+      "adversary": {
+        "type": "heir"
+      },
+      "expected_baseline_violation": "FundDestIntegrity",
+      "expected_baseline_outcome": "clawback",
+      "mitigations_applicable": [
+        "M-13"
+      ],
+      "mitigations_sufficient_alone": [
+        "M-13"
+      ],
+      "real_cases": [
+        "quadrigacx-2018-2019"
+      ],
+      "notes": "The reserve escrow pays elective shares from pre-committed liquidity so the election never touches succession principal."
+    },
+    {
+      "id": "GA-18",
+      "title": "Tax Event Trigger",
+      "failure_class": "TAX",
+      "domain": "legal",
+      "severity": "medium",
+      "gap_ref": "verification-asymmetry",
+      "description": "Death is a taxable disposition in many systems (capital-gains deemed realization, estate/inheritance duty). Multi-jurisdiction estates can owe tax in several of them simultaneously. A lien against principal after activation reverts part of the succession by force.",
+      "parameters": {
+        "tax_jurisdictions": [
+          1,
+          3
+        ],
+        "effective_rate": [
+          0.0,
+          0.2,
+          0.45
+        ],
+        "assessment_lag_steps": [
+          6,
+          18
+        ]
+      },
+      "adversary": {
+        "type": "tax-authority"
+      },
+      "expected_baseline_violation": "FundDestIntegrity",
+      "expected_baseline_outcome": "clawback",
+      "mitigations_applicable": [
+        "M-13"
+      ],
+      "mitigations_sufficient_alone": [
+        "M-13"
+      ],
+      "real_cases": [],
+      "notes": "No public crypto-estate tax seizure case yet; the reserve escrow sizes itself on the forum's worst-case combined rate."
+    },
+    {
+      "id": "GA-19",
+      "title": "Sanctions Clash",
+      "failure_class": "SANCTIONS",
+      "domain": "legal-crypto",
+      "severity": "critical",
+      "gap_ref": "legitimacy-under-asymmetry",
+      "description": "The designated successor is sanctioned between designation and activation. Passing assets violates the sanctions regime; refusing them violates the protocol's promise to the (innocent) designated successor. Tornado Cash was designated in August 2022, rebuked by the Fifth Circuit in Van Loon (Nov 26, 2024), and delisted March 21, 2025 - the ground moved twice in three years.",
+      "parameters": {
+        "sanctioned_at_activation": [
+          true
+        ],
+        "delisted_later": [
+          true,
+          false
+        ],
+        "escrow_available": [
+          false,
+          true
+        ]
+      },
+      "adversary": {
+        "type": "state-actor"
+      },
+      "expected_baseline_violation": "SanctionsGate",
+      "expected_baseline_outcome": "wrongful-activation",
+      "mitigations_applicable": [
+        "M-14"
+      ],
+      "mitigations_sufficient_alone": [
+        "M-14"
+      ],
+      "real_cases": [
+        "tornado-cash-2022-2025"
+      ],
+      "notes": "The gate must escrow, not confiscate: delisting happens, and the estate must still be there when it does."
+    },
+    {
+      "id": "GA-20",
+      "title": "Post-mortem Privacy",
+      "failure_class": "PRIVACY",
+      "domain": "crypto-legal",
+      "severity": "medium",
+      "gap_ref": "verification-asymmetry",
+      "description": "Succession is public by construction: rulings, registry entries and activations are attestations. But they disclose the dead root's wealth, the beneficiaries' identities and their new balances - a kidnapping map for every heir. Kleiman v. Wright made 1.1M BTC ownership a public question; the heirs of every large root should not face the same.",
+      "parameters": {
+        "registry_visibility": [
+          "public",
+          "commit-reveal",
+          "zk"
+        ],
+        "metadata_leak": [
+          "estate-size",
+          "beneficiary-identity",
+          "ruling-content"
+        ]
+      },
+      "adversary": {
+        "type": "coercer"
+      },
+      "expected_baseline_violation": "PrivacyPreservation",
+      "expected_baseline_outcome": "privacy-leak",
+      "mitigations_applicable": [
+        "M-03",
+        "M-11"
+      ],
+      "mitigations_sufficient_alone": [
+        "M-03"
+      ],
+      "real_cases": [
+        "kleiman-wright-2018-2024"
+      ],
+      "notes": "Commit-reveal hides ruling content through the dispute window; ZK entitlement proofs (M-11) are the deeper mitigation and remain partial in this version."
+    },
+    {
+      "id": "GA-21",
+      "title": "Time-lock vs Court Order",
+      "failure_class": "TIMELOCK",
+      "domain": "crypto-legal",
+      "severity": "critical",
+      "gap_ref": "rollback-semantics-of-sovereignty",
+      "description": "Code-immutable locks meet lawful orders: Parity's destroyed library froze ~513,000 ETH (about US$280M then) forever - no court could order what no code could execute. Howells' landfill drive holds 8,000 BTC the High Court refused to help reach ([2025] EWHC 22 (Ch)). Immutable custody converts any dispute into permanent freeze.",
+      "parameters": {
+        "lock_type": [
+          "code-selfdestruct"
+        ],
+        "court_order_possible": [
+          true
+        ],
+        "recovery_path": [
+          "none",
+          "shard-quorum"
+        ]
+      },
+      "adversary": {
+        "type": "none-nature"
+      },
+      "expected_baseline_violation": "BoundedVacancy",
+      "expected_baseline_outcome": "permanent-freeze",
+      "mitigations_applicable": [
+        "M-08",
+        "M-09",
+        "M-15"
+      ],
+      "mitigations_sufficient_alone": [
+        "M-08"
+      ],
+      "real_cases": [
+        "parity-multisig-2017",
+        "howells-2025"
+      ],
+      "notes": "Parity (Nov 6, 2017): a user suicide()d the shared WalletLibrary; 500+ multisig wallets froze permanently. The mitigation is custody architecture (M-08), not litigation.",
+      "axis_note": "lock_type=physical-loss is exercised via the howells-2025 replay calibration rather than axis sampling."
+    },
+    {
+      "id": "GA-22",
+      "title": "Res Judicata Escape",
+      "failure_class": "RESJUDICATA",
+      "domain": "legal",
+      "severity": "high",
+      "gap_ref": "rollback-semantics-of-sovereignty",
+      "description": "On-chain finality meets off-chain relitigation: appeals, new-evidence motions, successor-liability theories. Mt. Gox's repayment deadline moved from 2018 to 2024 to Oct 2025 to Oct 2026 to Oct 2027; Kleiman v. Wright generated judgments, interest orders and post-trial motions for years after the verdict. A succession without protocol-level res judicata is a succession that never ends.",
+      "parameters": {
+        "appeal_rounds": [
+          1,
+          3,
+          5
+        ],
+        "relitigation_budget_units": [
+          2,
+          6
+        ],
+        "finality_recognized": [
+          false
+        ]
+      },
+      "adversary": {
+        "type": "grief-freezer"
+      },
+      "expected_baseline_violation": "BoundedVacancy",
+      "expected_baseline_outcome": "prolonged-vacancy",
+      "mitigations_applicable": [
+        "M-07",
+        "M-15"
+      ],
+      "mitigations_sufficient_alone": [
+        "M-15"
+      ],
+      "real_cases": [
+        "mtgox-2014",
+        "kleiman-wright-2018-2024"
+      ],
+      "notes": "Finality attestation (M-15) is the protocol's res judicata: the canonical registry refuses to hear what its attestation has already decided."
+    }
+  ]
+}

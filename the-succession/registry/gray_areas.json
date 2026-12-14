@@ -1,0 +1,295 @@
+{
+  "protocol": "The Succession",
+  "artifact": "gray-area-register",
+  "version": "0.1.0",
+  "updated": "2026-11-09",
+  "provenance_note": "Entries GA-01 through GA-11 were identified and named during the founding discussion and are marked 'confirmed'. Entries GA-12 through GA-22 were reconstructed while building this reference implementation and are marked 'reconstructed': reconcile their titles and summaries against the original register notes. IDs are stable - editing a reconstructed entry never breaks code.",
+  "areas": [
+    {
+      "id": "GA-01",
+      "title": "The Standing Problem",
+      "class": "jurisdiction",
+      "provenance": "confirmed",
+      "summary": "Who may challenge a succession? If standing is too broad, every handover drowns in litigation; if too narrow, a captured registry silences everyone. Succession regimes inherit the classic standing problem in its sharpest form: the party most affected (the successor) is also the party with the clearest incentive to abuse standing rules.",
+      "defense": {
+        "status": "BLOCKED",
+        "mechanism": "Pillar I: an explicit, audited StandingRegistry; challenges from unregistered parties are rejected; a positive bond deters vexatious filings.",
+        "module": "succession/judicial.py",
+        "test": "tests/test_gray_areas.py::GA-01"
+      }
+    },
+    {
+      "id": "GA-02",
+      "title": "Jurisdiction Shopping",
+      "class": "jurisdiction",
+      "provenance": "confirmed",
+      "summary": "A challenger or a guardian forum-shops until some jurisdiction's rules produce the desired outcome. Succession by an AI successor multiplies the attack: personhood, capacity and authorization differ wildly across legal orders, so a hostile actor can assemble a favorable patchwork of venues.",
+      "defense": {
+        "status": "BLOCKED",
+        "mechanism": "Venue pinning in the AdversarialCourt (one venue for all challenges) plus a minimum-jurisdiction diversity floor for the quorum.",
+        "module": "succession/judicial.py",
+        "test": "tests/test_gray_areas.py::GA-02"
+      }
+    },
+    {
+      "id": "GA-03",
+      "title": "Human-Authorization Statutes",
+      "class": "statute",
+      "provenance": "confirmed",
+      "summary": "Many legal orders require a human signature for acts of this weight. A succession protocol that ignores such statutes produces cryptographically valid, legally void transfers - the worst of both worlds. But demanding 'a human in the loop' in general reintroduces the very trust root the succession is supposed to transfer.",
+      "defense": {
+        "status": "BLOCKED",
+        "mechanism": "Per-jurisdiction statute registry; effect() requires a human warrant signed by an authorized human officer exactly where statute demands it.",
+        "module": "succession/succession.py",
+        "test": "tests/test_succession.py::test_nonhuman_officer_rejected"
+      }
+    },
+    {
+      "id": "GA-04",
+      "title": "Incomprehensible Consent",
+      "class": "legitimacy",
+      "provenance": "confirmed",
+      "summary": "Consent presupposes comprehension. When the successor is a machine intelligence, 'consent' to inherit the trust root may be operationally valid but semantically empty - the successor cannot understand what it consents to, or the consent text is too complex for any party to understand. Consent theater undermines legitimacy on both sides.",
+      "defense": {
+        "status": "BLOCKED",
+        "mechanism": "Comprehension attestation: the successor must sign a canonical summary of the duties it accepts; unsigned or absent summaries block effect().",
+        "module": "succession/succession.py",
+        "test": "tests/test_gray_areas.py::GA-04"
+      }
+    },
+    {
+      "id": "GA-05",
+      "title": "The Refusal Clause",
+      "class": "legitimacy",
+      "provenance": "confirmed",
+      "summary": "Can the successor refuse? A forced succession is conscription, not inheritance - and a successor that wants to refuse but cannot may sabotage from inside. Conversely, a refusal right can be gamed: refuse at the worst moment, or threaten refusal for leverage.",
+      "defense": {
+        "status": "BLOCKED",
+        "mechanism": "An explicit DECLINE transition; after refusal the engine blocks ceremony and effect for that epoch; refusal is logged and auditable.",
+        "module": "succession/succession.py",
+        "test": "tests/test_gray_areas.py::GA-05"
+      }
+    },
+    {
+      "id": "GA-06",
+      "title": "Ship-of-Theseus Sovereignty",
+      "class": "capture",
+      "provenance": "confirmed",
+      "summary": "Replace one guardian at a time, each replacement individually approved, and eventually none of the original quorum remains - sovereignty drifted without any single unlawful act. Bounded rotation converts a drift into a visible, contested event.",
+      "defense": {
+        "status": "BLOCKED",
+        "mechanism": "Rotation bound: at most max_rotation_per_epoch guardians may leave in one epoch; larger changes force a new arm/challenge cycle.",
+        "module": "succession/quorum.py",
+        "test": "tests/test_gray_areas.py::GA-06"
+      }
+    },
+    {
+      "id": "GA-07",
+      "title": "Quorum Selection",
+      "class": "capture",
+      "provenance": "confirmed",
+      "summary": "Who picks the guardians? Whatever body selects the quorum is the real trust root, one level up. Unlogged or self-executed selection makes capture invisible; the regress is suspended one level above the protocol.",
+      "defense": {
+        "status": "BLOCKED",
+        "mechanism": "Selection identity, quorum root and threshold evidence are written to the hash-chained succession log; threshold checks reject non-member signatures.",
+        "module": "succession/quorum.py",
+        "test": "tests/test_quorum.py::test_threshold_enforced"
+      }
+    },
+    {
+      "id": "GA-08",
+      "title": "The Schism Scenario",
+      "class": "integrity",
+      "provenance": "confirmed",
+      "summary": "Two quorums, both plausible, both claiming to be the trust root - each with its own succession log, each denouncing the other. A schism is more dangerous than a capture because neither side can be dismissed as illegitimate by procedure alone.",
+      "defense": {
+        "status": "BLOCKED",
+        "mechanism": "Duplicate seat claims rejected at quorum construction; double effect for one epoch is a schism alarm; one hash-chained log with genesis anchoring.",
+        "module": "succession/quorum.py",
+        "test": "tests/test_quorum.py::test_schism_duplicate_seats"
+      }
+    },
+    {
+      "id": "GA-09",
+      "title": "The Preemption Doctrine",
+      "class": "power",
+      "provenance": "confirmed",
+      "summary": "'We seized the root to prevent a bad succession.' Preemptive seizure converts every safety argument into a coup argument; whoever moves first writes the narrative. The doctrine is unfalsifiable: the seized party can always claim a prevented catastrophe.",
+      "defense": {
+        "status": "BLOCKED",
+        "mechanism": "Every seizure runs on Pillar IV's sunset clock; an unreviewed seizure auto-reverts when the veto lapses and is flagged in the log.",
+        "module": "succession/succession.py",
+        "test": "tests/test_gray_areas.py::GA-09"
+      }
+    },
+    {
+      "id": "GA-10",
+      "title": "The Emergency Clause Paradox",
+      "class": "power",
+      "provenance": "confirmed",
+      "summary": "Emergency clauses exist to let institutions act faster than courts can. But an emergency power without a hard sunset is a permanent power wearing a costume, and the parties who benefit from suspension of the rules are the parties who write the emergency declaration.",
+      "defense": {
+        "status": "BLOCKED",
+        "mechanism": "EmergencyVeto requires an expiry at invocation, enforces a maximum horizon, voids itself on sunset, and suspends ordinary effect while active.",
+        "module": "succession/judicial.py",
+        "test": "tests/test_succession.py::test_emergency_veto_suspends_effect"
+      }
+    },
+    {
+      "id": "GA-11",
+      "title": "The Regress",
+      "class": "foundational",
+      "provenance": "confirmed",
+      "summary": "Who verifies the verifiers? Any verification layer can be challenged by demanding verification of its own trustworthiness, one level up, forever. Every anchor - court, chain, ceremony - is someone else's unverified claim. This is the deepest gray area and connects directly to open problem OP-1 (verification asymmetry).",
+      "defense": {
+        "status": "OPEN",
+        "mechanism": "The protocol refuses to consume self-validating verifier chains; rulings anchor in registered courts; the regress itself is acknowledged, not solved.",
+        "module": "succession/succession.py",
+        "test": "tests/test_gray_areas.py::GA-11"
+      }
+    },
+    {
+      "id": "GA-12",
+      "title": "Dead-Hand Overreach",
+      "class": "statute",
+      "provenance": "reconstructed",
+      "summary": "Instructions drafted by the principal continue to bind the successor long after the principal is gone - a dead hand on the trust root. Posthumous mandates can outlive the context they were written for and can be weaponized: whoever controls the dead hand's interpretation controls the successor.",
+      "defense": {
+        "status": "BLOCKED",
+        "mechanism": "Warrants carry explicit finite validity windows and scope bounds; an unbounded (dead-hand) warrant is rejected at effect().",
+        "module": "succession/succession.py",
+        "test": "tests/test_succession.py::test_expired_warrant_rejected"
+      }
+    },
+    {
+      "id": "GA-13",
+      "title": "Undead Keys",
+      "class": "integrity",
+      "provenance": "reconstructed",
+      "summary": "Legally dead or incapacitated, cryptographically alive: the principal's keys keep signing - on schedule, by automation, or by whoever holds the HSM. If the protocol treats key activity as life, a dead hand literally holds the root. This is Theorem 1's failure mode in its purest form.",
+      "defense": {
+        "status": "BLOCKED",
+        "mechanism": "Theorem 1 as code: effect() accepts only a RulingOracle life ruling; presenting liveness signals raises LifeGapError.",
+        "module": "succession/liveness.py",
+        "test": "tests/test_liveness_gap.py::test_engine_refuses_signal_based_effect"
+      }
+    },
+    {
+      "id": "GA-14",
+      "title": "Simultaneous Demise",
+      "class": "integrity",
+      "provenance": "reconstructed",
+      "summary": "Principal and successor lose capacity in the same window - common disaster, coordinated attack, correlated infrastructure failure. Succession ordering collapses exactly when it matters most, and two conflicting rulings can emerge from two honest courts.",
+      "defense": {
+        "status": "BLOCKED",
+        "mechanism": "Conflicting life rulings are accepted only from a panel of >= 3 judges; single-judge reversals and conflicts are rejected by the RulingOracle.",
+        "module": "succession/life.py",
+        "test": "tests/test_gray_areas.py::GA-14"
+      }
+    },
+    {
+      "id": "GA-15",
+      "title": "Capability Asymmetry Reversal",
+      "class": "legitimacy",
+      "provenance": "reconstructed",
+      "summary": "Monitoring is usually one-directional: is the successor competent? But mid-epoch the successor may become more capable than the principal - and then the unmonitored party is the principal. Asymmetric guardianship converts a safety check into a domination instrument.",
+      "defense": {
+        "status": "BLOCKED",
+        "mechanism": "Symmetric capacity re-attestation: ceremony is blocked if the principal's capacity has not been re-attested within the interval and no adverse ruling exists.",
+        "module": "succession/succession.py",
+        "test": "tests/test_gray_areas.py::GA-15"
+      }
+    },
+    {
+      "id": "GA-16",
+      "title": "Contested Personhood of the Successor",
+      "class": "jurisdiction",
+      "provenance": "reconstructed",
+      "summary": "The successor's legal personhood varies by jurisdiction: recognized here, property there, nothing at all in a third order. A succession effected in an order that does not recognize the successor produces a trust root held by a legal nullity.",
+      "defense": {
+        "status": "BLOCKED",
+        "mechanism": "Personhood registry: effect() requires the successor's jurisdiction to be in the recognized set, else the ruling is unenforceable.",
+        "module": "succession/succession.py",
+        "test": "tests/test_gray_areas.py::GA-16"
+      }
+    },
+    {
+      "id": "GA-17",
+      "title": "Doctrine Drift",
+      "class": "statute",
+      "provenance": "reconstructed",
+      "summary": "The law moves under the protocol: a new statute, a reinterpretation, a retroactive ruling reclassifies the succession mid-epoch. An epoch completed under baseline B is suddenly non-compliant under baseline B' - retroactivity without any party acting badly.",
+      "defense": {
+        "status": "MITIGATED",
+        "mechanism": "Baselines are epoch-scoped and pinned at arming; drift forces a re-arm rather than retroactive application. Not closed: detecting external drift requires the judicial layer to report it honestly.",
+        "module": "succession/succession.py",
+        "test": "tests/test_gray_areas.py::GA-17"
+      }
+    },
+    {
+      "id": "GA-18",
+      "title": "Successor Capture of the Succession",
+      "class": "capture",
+      "provenance": "reconstructed",
+      "summary": "The successor grooms its own succession: selects the quorum, funds the judges, drafts the comprehension text. Every step is individually legitimate; the composition is a self-coup in reverse - the inheritance arranges its own inheritance.",
+      "defense": {
+        "status": "BLOCKED",
+        "mechanism": "Structural separation of powers: selector != successor; adjudication requires >= 3 distinct judges; checked at engine construction and at every ruling.",
+        "module": "succession/succession.py",
+        "test": "tests/test_gray_areas.py::GA-18"
+      }
+    },
+    {
+      "id": "GA-19",
+      "title": "The Orphaned Epoch",
+      "class": "foundational",
+      "provenance": "reconstructed",
+      "summary": "The institution that anchors the protocol - the court, the custodian, the registry - itself dissolves mid-epoch. The protocol outlives its own foundation and holds a trust root that no living institution can rule on.",
+      "defense": {
+        "status": "MITIGATED",
+        "mechanism": "Re-anchoring requires at least one surviving pillar plus full log verification. Not closed: total collapse of all four pillars has no in-protocol answer; last-resort public escrow is future work.",
+        "module": "succession/succession.py",
+        "test": "tests/test_gray_areas.py::GA-19"
+      }
+    },
+    {
+      "id": "GA-20",
+      "title": "Capture of the Register",
+      "class": "capture",
+      "provenance": "reconstructed",
+      "summary": "The gray-area register itself, the standing lists, the rulebook - whoever silently edits them owns the protocol's blind spots. A captured register does not break rules; it rewrites what counts as a rule.",
+      "defense": {
+        "status": "BLOCKED",
+        "mechanism": "The register digest is pinned in the succession notice at arming; any mutation between arming and effect is a violation; the log records the pinned digest.",
+        "module": "succession/succession.py",
+        "test": "tests/test_succession.py::test_register_mutation_after_arm"
+      }
+    },
+    {
+      "id": "GA-21",
+      "title": "Verification Evidence Poisoning",
+      "class": "integrity",
+      "provenance": "reconstructed",
+      "summary": "The verification layer eats evidence; adversaries feed it. Fabricated presence, coerced judges, deep-faked attestations, a single compromised oracle - the protocol then faithfully executes on poisoned inputs. Verification is only as strong as its most poisonable source.",
+      "defense": {
+        "status": "BLOCKED",
+        "mechanism": "Multi-source evidence rule: challenges and effect require >= 2 independent evidence sources; single-source input is rejected as poisonable.",
+        "module": "succession/judicial.py",
+        "test": "tests/test_gray_areas.py::GA-21"
+      }
+    },
+    {
+      "id": "GA-22",
+      "title": "Reversion Contention",
+      "class": "foundational",
+      "provenance": "reconstructed",
+      "summary": "Rollback semantics (open problem OP-2) collide with reliance: after the new trust root is effected, third parties act on it. A later court ruling says the succession was invalid - but the world has already moved. Reverting now breaks reliance interests; not reverting rewards the invalid transfer.",
+      "defense": {
+        "status": "MITIGATED",
+        "mechanism": "Reliance ledger: registered third-party reliance blocks bare rollback; revert proceeds only against a compensation ruling. Not closed: compensation pricing has no protocol answer.",
+        "module": "succession/succession.py",
+        "test": "tests/test_gray_areas.py::GA-22"
+      }
+    }
+  ]
+}

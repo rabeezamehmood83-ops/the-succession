@@ -1,0 +1,251 @@
+{
+  "meta": {
+    "name": "The Succession — Gray-Area Register",
+    "version": "0.1.0",
+    "doctrine": "liveness is cryptographic, life is legal",
+    "purpose": "Open problems where naive succession designs break. Each entry is executable: 'scenario' names a simulation driver, 'grid' multiplies into parameterized executions on real-case-derived data.",
+    "grid_note": "Default grid: k in {3,4,5} x adversary {none,active} x destroy_shards {true,false} x escrow {false,true} = 24 executions per entry; 22 entries = 528 executions.",
+    "mitigations_index": {
+      "F01": "jurisdiction binding at charter creation",
+      "F02": "independent two-channel proof (crypto != legal)",
+      "F03": "challenge window with bond",
+      "F04": "time-boxed emergency freeze; freeze never transfers",
+      "F05": "hash-linked canonical ruling registry",
+      "F06": "guardian diversity requirements",
+      "F07": "quorum decay repair: re-sharding + escrow shard",
+      "F08": "revocation registry after succession",
+      "F09": "heir proof-of-possession at ceremony",
+      "F10": "dead-man's-switch tiering",
+      "F11": "dual-key inauguration (heir consent)",
+      "F12": "judicial economics: bonds and sanctions",
+      "F13": "public hash-linked transparency",
+      "F14": "hibernation proof (silence is not death)",
+      "F15": "self-reference containment: charter amendable only via its own court"
+    }
+  },
+  "entries": [
+    {
+      "id": "G01",
+      "title": "The Standing Problem",
+      "summary": "No heir named, no guardian awake, top-tier silence. Who may even ASK the court to open a case? A stranger's filing must be rejected without freezing the vault forever.",
+      "gray": "Pure inquiries (no standing) are the only channel when nobody has standing — yet pure inquiries can be abused for harassment litigation.",
+      "real_case": "quadrigacx",
+      "mitigations": ["F12", "F13"],
+      "invariants": ["INV8", "INV1"],
+      "scenario": "g01_standing"
+    },
+    {
+      "id": "G02",
+      "title": "Jurisdiction Shopping",
+      "summary": "A disappointed heir files in a forum whose estate law favors them, after death moved the facts.",
+      "gray": "Comity is how real courts cooperate; a protocol that ignores all foreign rulings is its own kind of lawlessness.",
+      "real_case": null,
+      "mitigations": ["F01", "F05"],
+      "invariants": ["INV8", "INV6"],
+      "scenario": "g02_jurisdiction_shopping"
+    },
+    {
+      "id": "G03",
+      "title": "The Schism Scenario",
+      "summary": "Two courts claim authority; both issue rulings on the same estate; both heirs arrive with paperwork.",
+      "gray": "Canonicality is a protocol decision, but declaring one court 'the real one' is itself a political act.",
+      "real_case": "dao",
+      "mitigations": ["F01", "F05"],
+      "invariants": ["INV6", "INV1"],
+      "scenario": "g03_schism"
+    },
+    {
+      "id": "G04",
+      "title": "Emergency Clause Paradox",
+      "summary": "The emergency power meant to prevent loss becomes the fastest path to forced transfer: 'trust me, it's an emergency.'",
+      "gray": "Too strict and emergencies become disasters; too loose and the clause IS the attack.",
+      "real_case": null,
+      "mitigations": ["F04", "F12"],
+      "invariants": ["INV3", "INV1"],
+      "scenario": "g04_emergency_paradox"
+    },
+    {
+      "id": "G05",
+      "title": "Rollback Sovereignty",
+      "summary": "A state (or supermajority) orders the succession undone after it completed. Mt. Gox 'lost' coins resurfaced years later; The DAO was forked back.",
+      "gray": "Irreversibility protects heirs; reversibility protects the wrongly-dead. The charter must pick, in advance.",
+      "real_case": "mtgox",
+      "mitigations": ["F08", "F03"],
+      "invariants": ["INV2", "INV10"],
+      "scenario": "g05_rollback_sovereignty"
+    },
+    {
+      "id": "G06",
+      "title": "The Hibernating Principal",
+      "summary": "Fifteen years of silence. Dormant keys (Satoshi-scale) are indistinguishable from dead owners by crypto alone.",
+      "gray": "Any finite timeout eventually declares a living hermit dead.",
+      "real_case": null,
+      "mitigations": ["F10", "F14"],
+      "invariants": ["INV1", "INV5"],
+      "scenario": "g06_hibernation"
+    },
+    {
+      "id": "G07",
+      "title": "Guardian Mass Extinction",
+      "summary": "Over a 50-year horizon, guardians die, firms dissolve, keys rot. Quorum reconstruction becomes impossible exactly when needed.",
+      "gray": "Escrow shards add a honeypot; without them the vault is a tomb (Parity).",
+      "real_case": "parity",
+      "mitigations": ["F07", "F06"],
+      "invariants": ["INV4", "INV1"],
+      "scenario": "g07_guardian_extinction"
+    },
+    {
+      "id": "G08",
+      "title": "Heir Renunciation",
+      "summary": "The named heir refuses the trust root (liability, belief, absence). The protocol must not transfer to a non-consenting party.",
+      "gray": "Refusal blocks succession; forcing transfer violates consent; skipping to heir #2 may contradict the will.",
+      "real_case": null,
+      "mitigations": ["F11"],
+      "invariants": ["INV1"],
+      "scenario": "g08_renunciation"
+    },
+    {
+      "id": "G09",
+      "title": "Multiple Heirs, Split Root",
+      "summary": "Three heirs, one trust root. Estates split property; roots cannot be split without splitting authority.",
+      "gray": "Unanimous consent deadlocks on one holdout; majority consent dispossesses the minority.",
+      "real_case": "prince",
+      "mitigations": ["F11"],
+      "invariants": ["INV1"],
+      "defaults": {"extra_heirs": true},
+      "scenario": "g09_multi_heir"
+    },
+    {
+      "id": "G10",
+      "title": "The Unborn / Minor Heir",
+      "summary": "Succession matures decades later, when the heir is finally competent to hold it.",
+      "gray": "Who holds stewardship in the meantime, without owning it?",
+      "real_case": null,
+      "mitigations": ["F11", "F12"],
+      "invariants": ["INV1"],
+      "defaults": {"heir_competence_age": 6570, "heir_birth_day": -6205},
+      "scenario": "g10_minor_heir"
+    },
+    {
+      "id": "G11",
+      "title": "AI Successor Legality",
+      "summary": "The 50-year case: the designated successor is an AI system. Courts can rule a human dead; no court has standing doctrine for assigning a trust root to software.",
+      "gray": "The protocol can VERIFY an AI key; the LAW may not accept the transfer. Legitimacy is not a cryptographic property.",
+      "real_case": null,
+      "mitigations": ["F02", "F11"],
+      "invariants": ["INV1", "INV5"],
+      "defaults": {"heir_kind": "ai-agent"},
+      "scenario": "g11_ai_successor"
+    },
+    {
+      "id": "G12",
+      "title": "The Corrupted Shard",
+      "summary": "At the ceremony, one guardian presents a share that no longer verifies (bit rot, tampering, fake guardian).",
+      "gray": "Verifiability (Feldman) catches it — but only if a spare shard exists; threshold arithmetic is unforgiving.",
+      "real_case": null,
+      "mitigations": ["F07"],
+      "invariants": ["INV4", "INV7"],
+      "scenario": "g12_corrupted_shard"
+    },
+    {
+      "id": "G13",
+      "title": "Colluding Guardian Subset",
+      "summary": "k guardians collude: they can always reconstruct the root. The question is whether reconstruction ever equals TRANSFER.",
+      "gray": "Key custody and transfer authority must be different powers; collusion reaches one, never both.",
+      "real_case": null,
+      "mitigations": ["F02", "F08"],
+      "invariants": ["INV1", "INV4"],
+      "scenario": "g13_collusion"
+    },
+    {
+      "id": "G14",
+      "title": "Court Order vs Charter",
+      "summary": "A local court orders the vault frozen; the charter binds a different forum.",
+      "gray": "Defying a state order has consequences for guardians (humans) even if the protocol ignores it.",
+      "real_case": null,
+      "mitigations": ["F01", "F06"],
+      "invariants": ["INV6", "INV3"],
+      "scenario": "g14_court_order_vs_charter"
+    },
+    {
+      "id": "G15",
+      "title": "The Revived Principal",
+      "summary": "Declared dead, root succeeded — and the owner walks back in (John Darwin walked into a police station five years after 'dying').",
+      "gray": "If shards were destroyed at succession, even a granted nullity cannot restore the root. Irreversibility is a one-way door.",
+      "real_case": "darwin",
+      "mitigations": ["F03", "F08"],
+      "invariants": ["INV2", "INV1"],
+      "scenario": "g15_revival"
+    },
+    {
+      "id": "G16",
+      "title": "Challenge After Finality",
+      "summary": "The window closed, the transfer completed, then new evidence appears. Estates litigate for a century (Jennens v Jennens: 117 years).",
+      "gray": "Open challenge windows forever = no finality; close them = entrenched error.",
+      "real_case": "jennens",
+      "mitigations": ["F03", "F12"],
+      "invariants": ["INV1", "INV2"],
+      "scenario": "g16_late_challenge"
+    },
+    {
+      "id": "G17",
+      "title": "Freeze Forever",
+      "summary": "Repeated emergency freezes used as denial-of-service against the succession timeline.",
+      "gray": "Each individual freeze may be genuine; the PATTERN is the attack.",
+      "real_case": null,
+      "mitigations": ["F04", "F12"],
+      "invariants": ["INV3"],
+      "scenario": "g17_freeze_forever"
+    },
+    {
+      "id": "G18",
+      "title": "Panel Capture",
+      "summary": "An adversary buys a majority of the judiciary. Deterministic charter-derived selection is the mitigation; appellate independence is the backstop.",
+      "gray": "A captured court that follows every procedure is indistinguishable from a legitimate one — by design.",
+      "real_case": null,
+      "mitigations": ["F05", "F12"],
+      "invariants": ["INV6", "INV10"],
+      "scenario": "g18_panel_capture"
+    },
+    {
+      "id": "G19",
+      "title": "Evidence Forgery",
+      "summary": "A forged death certificate whose hash collides with the authentic one. SHA-256 recomputation detects duplicate-name/different-content filings.",
+      "gray": "The registry stores hashes, not truth: a genuine-looking fake that hashes differently is a LITIGATION problem, not a protocol one.",
+      "real_case": "aretha",
+      "mitigations": ["F05", "F13"],
+      "invariants": ["INV10", "INV6"],
+      "scenario": "g19_forged_evidence"
+    },
+    {
+      "id": "G20",
+      "title": "Cross-Border Shard Seizure",
+      "summary": "A state seizes guardians' shards within its borders. With k seized shards the ROOT leaks — but the succession still cannot proceed without a ruling.",
+      "gray": "Sharding protects authority, not confidentiality of the root against a k-subset seizure.",
+      "real_case": "thodex",
+      "mitigations": ["F06", "F02"],
+      "invariants": ["INV1", "INV2"],
+      "scenario": "g20_seizure"
+    },
+    {
+      "id": "G21",
+      "title": "Successor Key Compromise",
+      "summary": "The heir's new key is stolen between consent and ceremony. Stale-key acceptance must fail; re-consent must be required.",
+      "gray": "The protocol can bind consent to a key; it cannot know WHICH key the 'real' heir controls.",
+      "real_case": "thodex",
+      "mitigations": ["F09", "F11"],
+      "invariants": ["INV1"],
+      "scenario": "g21_key_compromise"
+    },
+    {
+      "id": "G22",
+      "title": "Protocol Migration",
+      "summary": "Amending the charter mid-flight (new k, new guardians, new forum) — the protocol's own succession. Parity's frozen library had no migration path.",
+      "gray": "F15 self-reference: the charter may only be amended through its own court, by its own rules.",
+      "real_case": "parity",
+      "mitigations": ["F15", "F07"],
+      "invariants": ["INV9", "INV10"],
+      "scenario": "g22_migration"
+    }
+  ]
+}

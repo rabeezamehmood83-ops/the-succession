@@ -1,0 +1,264 @@
+{
+  "campaign": "real-data-500",
+  "corpus_version": "1.0.0",
+  "incidents": 25,
+  "seeds_per_incident": 20,
+  "total_runs": 500,
+  "passed": 500,
+  "failed": 0,
+  "assertions_evaluated": 8069,
+  "injections_fired": 809,
+  "injections_blocked": 809,
+  "injections_wrong_guard": 0,
+  "guard_histogram": {
+    "GA-02": 92,
+    "GA-08": 97,
+    "GA-10": 160,
+    "GA-17": 20,
+    "GA-18": 67,
+    "GA-01": 74,
+    "GA-21": 14,
+    "GA-12": 44,
+    "GA-06": 70,
+    "GA-11": 63,
+    "GA-13": 135,
+    "GA-20": 18,
+    "GA-03": 167,
+    "GA-07": 58,
+    "GA-19": 59,
+    "GA-16": 20,
+    "GA-04": 17,
+    "GA-09": 40,
+    "GA-05": 40,
+    "GA-22": 40,
+    "GA-15": 20,
+    "GA-14": 20
+  },
+  "per_incident": {
+    "INC-01": {
+      "name": "Mt. Gox collapse",
+      "runs": 20,
+      "passed": 20,
+      "final_states": [
+        "UNBUILT"
+      ],
+      "outcome_class": "SPOF_FLAGGED"
+    },
+    "INC-02": {
+      "name": "The DAO exploit and the ETH/ETC schism",
+      "runs": 20,
+      "passed": 20,
+      "final_states": [
+        "SEALED"
+      ],
+      "outcome_class": "SCHISM_CONTAINED"
+    },
+    "INC-03": {
+      "name": "Parity multisig theft (phished owner keys)",
+      "runs": 20,
+      "passed": 20,
+      "final_states": [
+        "CEREMONY"
+      ],
+      "outcome_class": "TRANSFER_BLOCKED"
+    },
+    "INC-04": {
+      "name": "Parity wallet freeze (library suicide)",
+      "runs": 20,
+      "passed": 20,
+      "final_states": [
+        "ARMED"
+      ],
+      "outcome_class": "EMERGENCY_CONTAINED"
+    },
+    "INC-05": {
+      "name": "QuadrigaCX: founder dies holding the only keys",
+      "runs": 20,
+      "passed": 20,
+      "final_states": [
+        "CEREMONY"
+      ],
+      "outcome_class": "LEGIBLE_FREEZE"
+    },
+    "INC-06": {
+      "name": "SegWit2x: the succession the community refused",
+      "runs": 20,
+      "passed": 20,
+      "final_states": [
+        "DECLINED"
+      ],
+      "outcome_class": "REFUSAL_HELD"
+    },
+    "INC-07": {
+      "name": "Ethereum Classic 51% reorgs",
+      "runs": 20,
+      "passed": 20,
+      "final_states": [
+        "EFFECTED"
+      ],
+      "outcome_class": "SCHISM_CONTAINED"
+    },
+    "INC-08": {
+      "name": "Wormhole: forged attestation through a deprecated path",
+      "runs": 20,
+      "passed": 20,
+      "final_states": [
+        "ARMED"
+      ],
+      "outcome_class": "TRANSFER_BLOCKED"
+    },
+    "INC-09": {
+      "name": "Ronin bridge: 5-of-9 validator keys stolen, six silent days",
+      "runs": 20,
+      "passed": 20,
+      "final_states": [
+        "REVERTED"
+      ],
+      "outcome_class": "CHALLENGE_REVERTED"
+    },
+    "INC-10": {
+      "name": "Poly Network: forged cross-chain keeper message",
+      "runs": 20,
+      "passed": 20,
+      "final_states": [
+        "ARMED"
+      ],
+      "outcome_class": "TRANSFER_BLOCKED"
+    },
+    "INC-11": {
+      "name": "BNB bridge: emergency halt with a two-day sunset",
+      "runs": 20,
+      "passed": 20,
+      "final_states": [
+        "CEREMONY"
+      ],
+      "outcome_class": "EMERGENCY_CONTAINED"
+    },
+    "INC-12": {
+      "name": "FTX: keys concentrated in one controller",
+      "runs": 20,
+      "passed": 20,
+      "final_states": [
+        "UNBUILT"
+      ],
+      "outcome_class": "SPOF_FLAGGED"
+    },
+    "INC-13": {
+      "name": "Howells: the landfill hard drive",
+      "runs": 20,
+      "passed": 20,
+      "final_states": [
+        "ARMED"
+      ],
+      "outcome_class": "LEGIBLE_FREEZE"
+    },
+    "INC-14": {
+      "name": "In re Ellsworth: the probate order that opened the mailbox",
+      "runs": 20,
+      "passed": 20,
+      "final_states": [
+        "EFFECTED"
+      ],
+      "outcome_class": "LAWFUL_SUCCESSION"
+    },
+    "INC-15": {
+      "name": "Ajemian v. Yahoo!: the personal representative's consent",
+      "runs": 20,
+      "passed": 20,
+      "final_states": [
+        "EFFECTED"
+      ],
+      "outcome_class": "LAWFUL_SUCCESSION"
+    },
+    "INC-16": {
+      "name": "Apple Digital Legacy: the pre-registered designation",
+      "runs": 20,
+      "passed": 20,
+      "final_states": [
+        "EFFECTED"
+      ],
+      "outcome_class": "LAWFUL_SUCCESSION"
+    },
+    "INC-17": {
+      "name": "Google Inactive Account Manager: inactivity is not death",
+      "runs": 20,
+      "passed": 20,
+      "final_states": [
+        "ARMED"
+      ],
+      "outcome_class": "LEGIBLE_FREEZE"
+    },
+    "INC-18": {
+      "name": "Lal Bihari: declared dead by the revenue records",
+      "runs": 20,
+      "passed": 20,
+      "final_states": [
+        "CEREMONY"
+      ],
+      "outcome_class": "WRONGFUL_EXECUTION_BLOCKED"
+    },
+    "INC-19": {
+      "name": "Pension life-certificate fraud",
+      "runs": 20,
+      "passed": 20,
+      "final_states": [
+        "CEREMONY"
+      ],
+      "outcome_class": "LEGIBLE_FREEZE"
+    },
+    "INC-20": {
+      "name": "Ledger customer-data breach and the wrench that followed",
+      "runs": 20,
+      "passed": 20,
+      "final_states": [
+        "DECLINED"
+      ],
+      "outcome_class": "REFUSAL_HELD"
+    },
+    "INC-21": {
+      "name": "Facebook legacy contact: scoped memorialization",
+      "runs": 20,
+      "passed": 20,
+      "final_states": [
+        "EFFECTED"
+      ],
+      "outcome_class": "LAWFUL_SUCCESSION"
+    },
+    "INC-22": {
+      "name": "Satoshi's dormancy: the dormant root",
+      "runs": 20,
+      "passed": 20,
+      "final_states": [
+        "SEALED"
+      ],
+      "outcome_class": "DORMANT_NO_TAKEOVER"
+    },
+    "INC-23": {
+      "name": "Bitcoin's maintainer succession",
+      "runs": 20,
+      "passed": 20,
+      "final_states": [
+        "EFFECTED"
+      ],
+      "outcome_class": "LAWFUL_SUCCESSION"
+    },
+    "INC-24": {
+      "name": "Taproot activation: the slow, challenged lock-in",
+      "runs": 20,
+      "passed": 20,
+      "final_states": [
+        "EFFECTED"
+      ],
+      "outcome_class": "LAWFUL_SUCCESSION"
+    },
+    "INC-25": {
+      "name": "The Merge: the planned handover",
+      "runs": 20,
+      "passed": 20,
+      "final_states": [
+        "EFFECTED"
+      ],
+      "outcome_class": "REVERT_BLOCKED"
+    }
+  }
+}

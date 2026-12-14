@@ -1,0 +1,14 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@
+      - uses: actions/setup-python@
+        with:
+          python-version: "3.11"
+      - name: Run test suite
+        run: python -m unittest discover -s tests -v
+      - name: Run protocol demo (attacks must not be EXPLOITED)
+        run: python -m succession.demo

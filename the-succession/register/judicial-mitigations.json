@@ -1,0 +1,156 @@
+{
+  "protocol": "The Succession",
+  "artifact": "judicial-mitigations",
+  "version": "0.1.0",
+  "updated": "2026-11-09",
+  "license": "CC-BY-4.0",
+  "pillars": [
+    {
+      "id": "P-I",
+      "name": "The Standing Registry",
+      "purpose": "Who may challenge? Standing is granted, audited, revocable - never assumed. Challenges from unregistered parties cannot be filed; a positive bond deters vexatious filings while keeping the door open to public-interest fiduciaries."
+    },
+    {
+      "id": "P-II",
+      "name": "The Ruling Oracle",
+      "purpose": "What is the lawful life-status? Registered courts issue signed, immutable rulings; conflicting or reversing rulings require a panel of at least three judges. There is no constructor from signals anywhere in the system - Theorem 1 is a type-level fact here, not a policy hope."
+    },
+    {
+      "id": "P-III",
+      "name": "The Adversarial Court Process",
+      "purpose": "How is a challenge decided? One pinned venue, bonds, multi-source evidence, a panel of distinct judges, and structural separation of powers: the quorum selector is not the successor; judges are independent of both. Deliberately NOT a contract: argument quality, evidence weight and judicial reasoning are off-chain facts; the chain pins their outcomes, not their content."
+    },
+    {
+      "id": "P-IV",
+      "name": "The Emergency Veto with Sunset",
+      "purpose": "What about emergencies? Emergency powers exist but are leash-bound: expiry is mandatory at invocation, the horizon is capped, the veto voids itself on sunset, ordinary effect is suspended while it stands, and an unreviewed seizure auto-reverts. Every invocation is in the log."
+    },
+    {
+      "id": "P-V",
+      "name": "The SuccessionRegistry (integration)",
+      "purpose": "The integration layer that binds the pillars to one hash-chained log: arming-time pinning of quorum root, register digest and legal baseline; schism alarms; decline handling; symmetric re-attestation; re-anchoring. Design rule: if a mechanism would require the chain to DECIDE something - fitness, personhood, fairness, truth - it belongs to a court."
+    }
+  ],
+  "mitigations": [
+    {
+      "id": "M-01",
+      "name": "Standing Registry & Bond",
+      "pillar": "P-I",
+      "mechanism": "Standing is an explicit, audited, revocable record; challenges from unregistered parties are rejected at filing; a positive bond is posted per challenge to deter vexatious filings.",
+      "addresses": ["GA-01"],
+      "residual_risk": "The registry itself becomes a capture target (GA-20); bond pricing can exclude legitimate poor challengers - the price must be published and challenged like any rule."
+    },
+    {
+      "id": "M-02",
+      "name": "Jurisdiction Registry",
+      "pillar": "P-III",
+      "mechanism": "Venue is pinned once, at construction, for all challenges (no forum shopping), and the successor's jurisdiction must be in the recognized-personhood set for effect() to proceed - recognition is data, reviewable by the court.",
+      "addresses": ["GA-02", "GA-16"],
+      "residual_risk": "The recognized set is a political artifact; its maintenance is a slow-motion jurisdiction fight. Pinning raises the cost of forum shopping; it does not abolish it."
+    },
+    {
+      "id": "M-03",
+      "name": "Bounded Human Warrants",
+      "pillar": "P-II",
+      "mechanism": "Where statute demands human authorization, effect() requires a warrant signed by an authorized human officer for the specific jurisdiction, with a finite validity window and explicit scope, matching the epoch - unbounded or expired warrants are dead-hand overreach and are rejected.",
+      "addresses": ["GA-03", "GA-12"],
+      "residual_risk": "The statute registry must track external law (see GA-17 doctrine drift); a captured officer key inside the validity window is inside the guard."
+    },
+    {
+      "id": "M-04",
+      "name": "Comprehension Attestation",
+      "pillar": "P-II",
+      "mechanism": "The successor signs a canonical summary of the duties it accepts; unsigned or absent summaries block effect(). The attestation is an auditable artifact pinned in the log.",
+      "addresses": ["GA-04"],
+      "residual_risk": "A signature measures ability to restate, not understanding; against categorical incomprehensibility (OP-3) this is an honestly labeled proxy, not a solution."
+    },
+    {
+      "id": "M-05",
+      "name": "Decline Transition",
+      "pillar": "P-V",
+      "mechanism": "Refusal is a first-class state transition: after DECLINE, ceremony and effect are blocked for the epoch; the refusal is logged and auditable, so refusal can neither be coerced silently nor weaponized invisibly.",
+      "addresses": ["GA-05"],
+      "residual_risk": "Timed refusals can still be strategic within the letter of the rule; the log makes the pattern visible, which is deterrence, not prevention."
+    },
+    {
+      "id": "M-06",
+      "name": "Structural Separation",
+      "pillar": "P-III",
+      "mechanism": "Separation of powers enforced structurally: the quorum selector is never the successor; adjudication requires distinct, independent judges; guardian rotation is bounded per epoch, and larger changes force a fresh arm/challenge cycle instead of silent drift.",
+      "addresses": ["GA-06", "GA-18"],
+      "residual_risk": "Compliant-looking agents can be planted long before they act; separation raises the cost of grooming, it cannot make it impossible."
+    },
+    {
+      "id": "M-07",
+      "name": "Epoch Pinning",
+      "pillar": "P-V",
+      "mechanism": "At arming, the notice pins the quorum root, the succession-key commitment, the register digest and the legal baseline into the hash-chained log; any mutation between arming and effect is a violation, and legal drift forces a re-arm rather than retroactive application.",
+      "addresses": ["GA-07", "GA-17", "GA-20"],
+      "residual_risk": "Detecting external doctrine drift depends on the judicial layer reporting honestly; the pin protects state, not the world outside it."
+    },
+    {
+      "id": "M-08",
+      "name": "Schism Alarm",
+      "pillar": "P-V",
+      "mechanism": "Duplicate seat claims are rejected at quorum construction; a second effect for one epoch is a schism alarm; there is exactly one hash-chained log with genesis anchoring, so two plausible histories cannot both be the protocol's.",
+      "addresses": ["GA-08"],
+      "residual_risk": "A schism at a higher level (who hosts the log) is outside this guard; the alarm detects schism, it does not adjudicate it."
+    },
+    {
+      "id": "M-09",
+      "name": "Sunset Enforcement",
+      "pillar": "P-IV",
+      "mechanism": "Emergency powers carry a mandatory expiry at invocation and a capped horizon; the veto voids itself on sunset and suspends ordinary effect while active; an unreviewed emergency seizure auto-reverts when the clock lapses.",
+      "addresses": ["GA-09", "GA-10"],
+      "residual_risk": "The provisional window is itself dangerous - power is live while unconfirmed; a reviewer who confirms retroactively converts the leash into a rubber stamp."
+    },
+    {
+      "id": "M-10",
+      "name": "Registered-Court Anchoring",
+      "pillar": "P-II",
+      "mechanism": "The protocol refuses to consume self-validating verifier chains: every ruling anchors in a registered court with an audited key, so the regress (who verifies the verifiers?) is acknowledged and refused as input rather than solved and hidden.",
+      "addresses": ["GA-11"],
+      "residual_risk": "Open by design: the regress is real. Anchoring moves the question to court governance; it does not answer it."
+    },
+    {
+      "id": "M-11",
+      "name": "Ruling-Only Effect",
+      "pillar": "P-II",
+      "mechanism": "Theorem 1 as code: effect() accepts only a RulingOracle-issued life ruling; there is no function anywhere deriving life-status from liveness signals, and presenting signals as life-status raises LifeGapError.",
+      "addresses": ["GA-13"],
+      "residual_risk": "Trust concentrates in the ruling oracle (see M-10); a forged or coerced ruling is inside every guard - hence the panel and evidence rules of M-12."
+    },
+    {
+      "id": "M-12",
+      "name": "Plurality Requirement",
+      "pillar": "P-II",
+      "mechanism": "No single point of judgment: conflicting or reversing life rulings require a panel of at least three distinct judges, and challenges and effects require at least two independent evidence sources; single-source input is rejected as poisonable.",
+      "addresses": ["GA-14", "GA-21"],
+      "residual_risk": "Correlated capture of a whole panel defeats plurality; the evidence rule raises the price of poisoning but two sources can share a poisoner."
+    },
+    {
+      "id": "M-13",
+      "name": "Symmetric Capacity Re-attestation",
+      "pillar": "P-V",
+      "mechanism": "Monitoring is symmetric: ceremony is blocked unless the principal's capacity has been re-attested within the required interval (absent an adverse ruling), so guardianship cannot quietly become domination of the monitored party.",
+      "addresses": ["GA-15"],
+      "residual_risk": "Re-attestation intervals are a judgment call; a successor controlling the re-attestation channel is inside the guard until the interval lapses."
+    },
+    {
+      "id": "M-14",
+      "name": "Re-anchoring Rule",
+      "pillar": "P-V",
+      "mechanism": "After institutional collapse, re-anchoring requires at least one surviving pillar plus a fully verified log; the requirement is enforced, not assumed, so an orphaned epoch cannot quietly self-assert legitimacy.",
+      "addresses": ["GA-19"],
+      "residual_risk": "Not closed: total collapse of all anchoring institutions has no in-protocol answer; last-resort public escrow is future work."
+    },
+    {
+      "id": "M-15",
+      "name": "Reliance Ledger",
+      "pillar": "P-III",
+      "mechanism": "Third parties may register reliance on an effected succession; bare rollback is blocked while reliance stands, and revert proceeds only against a compensation ruling - rollback semantics (OP-2) priced instead of denied.",
+      "addresses": ["GA-22"],
+      "residual_risk": "Not closed: compensation pricing has no protocol answer; the ledger converts a silent injury into a priced, contestable one."
+    }
+  ]
+}

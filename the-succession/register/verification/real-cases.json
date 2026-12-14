@@ -1,0 +1,198 @@
+{
+  "protocol": "The Succession",
+  "version": "0.1.0",
+  "note": "All cases are real, public, and independently documented. Amounts are as reported by the cited sources; '≈' marks round figures. These cases parameterize the test grid (calibration) and are also replayed directly (replays).",
+  "cases": [
+    {
+      "id": "the-dao-2016",
+      "name": "The DAO Hack and the Ethereum Fork",
+      "year": 2016,
+      "jurisdictions": 1,
+      "summary": "An attacker used a reentrancy vulnerability to drain ≈3.6M ETH (about one third of the fund, ≈US$70M then) from The DAO starting June 17, 2016. The community responded with an irregular state change (hard fork) at block 1,920,000 on July 20, 2016; a minority continued the unforked chain as Ethereum Classic. One dispute, two sovereign ledgers.",
+      "timeline": [
+        "2016-06-17: ~3.6M ETH drained into child DAOs",
+        "2016-07-20: hard fork at block 1,920,000; ETH/ETC split",
+        "2016-11: child-DAO withdrawal window race conditions exploited again (white-hat counter-drains)"
+      ],
+      "outcome_class": "schism",
+      "gray_areas": ["GA-01", "GA-03", "GA-12", "GA-14"],
+      "calibration": {
+        "failure_classes": ["SCHISM", "RACE", "FORK"],
+        "fork_speed_steps": 1,
+        "conflict_timing": "immediate",
+        "relitigation_budget_units": 5
+      },
+      "sources": [
+        "https://en.wikipedia.org/wiki/The_DAO",
+        "https://www.gemini.com/es/cryptopedia/the-dao-hack-makerdao"
+      ]
+    },
+    {
+      "id": "parity-multisig-2017",
+      "name": "Parity Multisig Library Selfdestruct",
+      "year": 2017,
+      "jurisdictions": 1,
+      "summary": "On November 6, 2017 a user accidentally suicide()d the shared WalletLibrary contract on which all Parity multisig wallets depended, permanently freezing ≈513,000 ETH (≈US$280M at the time) across 500+ wallets. No key, no court order, no fork could reach the funds.",
+      "timeline": [
+        "2017-07-19: first Parity multisig breach (~153,000 ETH stolen)",
+        "2017-11-06: WalletLibrary selfdestruct; ≈513,000 ETH frozen permanently"
+      ],
+      "outcome_class": "permanent-freeze",
+      "gray_areas": ["GA-21"],
+      "calibration": {
+        "failure_classes": ["TIMELOCK"],
+        "lock_type": "code-selfdestruct",
+        "recovery_path": "none"
+      },
+      "sources": [
+        "https://mashable.com/article/ethereum-parity-bug",
+        "https://www.proskauer.com/blog/when-smart-contracts-are-outsmarted-the-parity-wallet-freeze-and-software-liability-in-the-internet-of-value"
+      ]
+    },
+    {
+      "id": "quadrigacx-2018-2019",
+      "name": "QuadrigaCX: Death of the Sole Keyholder",
+      "year": 2018,
+      "jurisdictions": 3,
+      "summary": "Founder Gerald Cotten died December 9, 2018 in India (announced January 14, 2019). The Ontario Securities Commission's review found clients were owed ≈C$215M across 76,000+ accounts, E&Y recovered ≈C$46M, and most of the ≈C$169M shortfall came from Cotten's fraud - yet the death-key-loss narrative (encrypted laptop, sole custody) drove a year of court process, exhumation demands, and 'he is alive' theories.",
+      "timeline": [
+        "2018-12-09: Cotten dies in India",
+        "2019-01-14: death announced; encrypted laptop inaccessible",
+        "2019-02-05: CCAA creditor protection (Nova Scotia)",
+        "2019-12: users' lawyers demand exhumation to verify death"
+      ],
+      "outcome_class": "fraud-overlay",
+      "model_replay_outcome": "prolonged-vacancy",
+      "model_replay_note": "The OSC found most of the shortfall was Cotten's fraud, not key loss; the protocol model replays the vacancy/key-loss component it is designed to address. Fraud-theft is out of protocol scope (see THREAT-MODEL.md).",
+      "gray_areas": ["GA-01", "GA-04", "GA-05", "GA-06", "GA-07", "GA-08", "GA-15", "GA-17"],
+      "calibration": {
+        "failure_classes": ["VACANCY", "STANDING", "HEIRSHIP"],
+        "determination_delay_steps": 3,
+        "custody_search_steps": 9,
+        "claim_fraction": 0.79
+      },
+      "sources": [
+        "https://www.osc.ca/quadrigacxreport",
+        "https://www.npr.org/2019/02/04/691296170/cryptocurrency-exchange-says-it-cant-access-millions-after-founder-s-unexpected",
+        "https://www.abc.net.au/news/2019-12-15/gerald-cotten-quadrigacx-founder-exhumed-lawyers-demand/11801014"
+      ]
+    },
+    {
+      "id": "mtgox-2014",
+      "name": "Mt. Gox: A Decade Without Finality",
+      "year": 2014,
+      "jurisdictions": 4,
+      "summary": "≈850,000 BTC (750,000 customer + 100,000 house) lost; ~200,000 later found in an old wallet. Japanese bankruptcy (2014) became civil rehabilitation (2018); repayment deadlines were extended repeatedly - from 2018 to Oct 2023, Oct 2024, Oct 2025, Oct 2026 and most recently Oct 31, 2027. One estate, shifting trustees, worldwide claimants, thirteen years without finality.",
+      "timeline": [
+        "2014-02: collapse; ≈850,000 BTC loss disclosed",
+        "2018: civil rehabilitation begins",
+        "2025-10-27: deadline extended to Oct 31, 2026",
+        "2026-10: deadline extended again to Oct 31, 2027"
+      ],
+      "outcome_class": "prolonged-vacancy",
+      "gray_areas": ["GA-02", "GA-03", "GA-13", "GA-15", "GA-22"],
+      "calibration": {
+        "failure_classes": ["RESJUDICATA", "DRIFT", "FORUM"],
+        "proceeding_steps": 156,
+        "appeal_rounds": 5,
+        "membership_overlap": 0.5
+      },
+      "sources": [
+        "https://www.coindesk.com/markets/2025/10/27/mt-gox-delays-creditor-repayment-to-october-2026",
+        "https://cryptoslate.com/mt-gox-creditors-face-another-year-of-waiting-as-repayment-deadline-slips-to-2027"
+      ]
+    },
+    {
+      "id": "kleiman-wright-2018-2024",
+      "name": "Kleiman v. Wright: Who Is Behind the Keys?",
+      "year": 2018,
+      "jurisdictions": 1,
+      "summary": "The estate of David Kleiman sued Craig Wright over ≈1.1M BTC allegedly mined jointly. On December 6, 2021 a Florida jury rejected the claim that Wright owed half of the 1.1M BTC, awarding $100M to W&K Info Defense Research for conversion of IP; with interest the verdict reached $143M (March 2022). Six years of litigation over the mapping between keys and persons.",
+      "timeline": [
+        "2018-02: suit filed (S.D. Fla.)",
+        "2021-12-06: jury verdict - no half of 1.1M BTC; $100M to W&K",
+        "2022-03-10: judgment with interest reaches $143M"
+      ],
+      "outcome_class": "identity-contest",
+      "gray_areas": ["GA-01", "GA-08", "GA-11", "GA-20", "GA-22"],
+      "calibration": {
+        "failure_classes": ["IDENTITY", "PRIVACY", "RESJUDICATA"],
+        "litigation_steps": 72,
+        "identity_binding": "key-only"
+      },
+      "sources": [
+        "https://www.opb.org/article/2021/12/06/bitcoin-trial-defendant-wins-dispute-over-50b-in-bitcoin",
+        "https://www.reuters.com/legal/transactional/verdict-against-self-proclaimed-bitcoin-inventor-balloons-143-mln-2022-03-10"
+      ]
+    },
+    {
+      "id": "tornado-cash-2022-2025",
+      "name": "Tornado Cash: The Sanctions Ground That Moved Twice",
+      "year": 2022,
+      "jurisdictions": 1,
+      "summary": "OFAC designated Tornado Cash's smart contracts on August 8, 2022. The Fifth Circuit held in Van Loon v. Department of the Treasury (Nov 26, 2024) that OFAC exceeded its authority because immutable smart contracts are not 'property'; OFAC delisted Tornado Cash on March 21, 2025. A lawful today can be unlawful tomorrow and lawful again the day after - succession machinery must survive all three days.",
+      "timeline": [
+        "2022-08-08: OFAC designation",
+        "2024-11-26: Fifth Circuit rules for Van Loon",
+        "2025-03-21: OFAC delisting"
+      ],
+      "outcome_class": "sanctions-escrow",
+      "model_replay_outcome": "wrongful-activation",
+      "model_replay_note": "History shows the state froze everything, then released on delisting (the escrow pattern). The protocol BASELINE has no gate, so the model shows assets passing to the sanctioned party - the violation history demonstrates is possible. The full stack reproduces the historical escrow-then-release pattern.",
+      "gray_areas": ["GA-10", "GA-19"],
+      "calibration": {
+        "failure_classes": ["SANCTIONS", "COLLUSION"],
+        "delisted_later": true,
+        "escrow_available": true
+      },
+      "sources": [
+        "https://www.ca5.uscourts.gov/opinions/pub/23/23-50669-CV0.pdf",
+        "https://www.steptoe.com/en/news-publications/international-compliance-blog/treasury-department-delists-tornado-cash-following-the-fifth-circuits-decision.html"
+      ]
+    },
+    {
+      "id": "satoshi-dormancy",
+      "name": "Satoshi's Dormant Root (Baseline Datum)",
+      "year": 2009,
+      "jurisdictions": 0,
+      "summary": "An estimated ≈1,000,000 BTC mined by Satoshi Nakamoto have never moved. No legal event has ever been confirmed, so no lawful succession exists or can exist: the protocol must be able to wait, correctly and indefinitely, for a legality gate that never opens. This is the theorem's control case - not a failure, a demonstration.",
+      "timeline": [
+        "2009-2010: ≈1M BTC mined; keys dormant since"
+      ],
+      "outcome_class": "unresolvable-no-legal-event",
+      "gray_areas": ["GA-05", "GA-11"],
+      "calibration": {
+        "failure_classes": ["VACANCY"],
+        "determination_delay_steps": null,
+        "custody_search_steps": 0
+      },
+      "sources": [
+        "https://en.wikipedia.org/wiki/The_DAO"
+      ],
+      "source_note": "Dormancy estimate is common knowledge in public blockchain analytics; no single canonical citation. Treated as baseline datum, not a disputed case."
+    },
+    {
+      "id": "howells-2025",
+      "name": "Howells v Newport City Council: The Landfill Key",
+      "year": 2013,
+      "jurisdictions": 1,
+      "summary": "James Howells' drive holding the private key to 8,000 BTC was discarded into Docksway landfill, Newport, in 2013. The High Court dismissed his recovery claim in January 2025 ([2025] EWHC 22 (Ch)): under s.14(6)(c) Control of Pollution Act 1974 the drive belonged to the council once delivered; Bitcoin is property, but the key file - and the remedy - were beyond reach. He gave up in August 2025.",
+      "timeline": [
+        "2013: drive discarded at Docksway landfill",
+        "2025-01-09: High Court dismisses claim",
+        "2025-08-07: Howells publicly abandons the search"
+      ],
+      "outcome_class": "access-loss",
+      "gray_areas": ["GA-20", "GA-21"],
+      "calibration": {
+        "failure_classes": ["TIMELOCK"],
+        "lock_type": "physical-loss",
+        "recovery_path": "none"
+      },
+      "sources": [
+        "https://www.hausfeld.com/what-we-think/perspectives-blogs/waste-not-want-not-high-court-rejects-600-million-crypto-landfill-recovery-claim",
+        "https://en.wikipedia.org/wiki/Bitcoin_buried_in_Newport_landfill"
+      ]
+    }
+  ]
+}
